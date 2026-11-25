@@ -697,7 +697,7 @@
         "kana": "かわ",
         "english": "river",
         "group": "Everyday things",
-        "marked": false
+        "marked": true
     },
     {
         "kanji": "花",
@@ -2143,7 +2143,7 @@
         "group": "Adjectives",
         "note": "i-adjective — the thing takes が: おかねがほしいです. Usually written ほしい",
         "adj": "i",
-        "marked": false
+        "marked": true
     },
     {
         "kanji": "寂しい",
@@ -2152,7 +2152,7 @@
         "group": "Adjectives",
         "note": "i-adjective",
         "adj": "i",
-        "marked": false
+        "marked": true
     },
     {
         "kanji": "広い",
@@ -2161,7 +2161,7 @@
         "group": "Adjectives",
         "note": "i-adjective — the opposite of 狭い",
         "adj": "i",
-        "marked": false
+        "marked": true
     },
     {
         "kanji": "狭い",
