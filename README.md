@@ -65,13 +65,26 @@ come from a hand-built confusability map, not at random: シ/ツ/ソ/ン, ぬ/�
 (vowel discrimination), then same-column (consonant discrimination). Random
 options would make this trivial.
 
+**Writing → Kanji** — a course rather than a shuffle. The 52 radicals come
+first, then kanji from the simplest up: single pictures (山, 口, 日), then kanji
+built from radicals (休 = 亻 + 木), then kanji built from other kanji (簡 needs
+間). Each round introduces three new ones in that order — the character, its
+parts, the picture behind it — then asks them among review of what you've
+already seen. Misses come back sooner, five right in a row retires an item. A
+radical is asked for its meaning; a kanji alternates between its meaning and
+the reading of its word. Wrong options prefer things sharing a part with the
+answer, since those are the ones you mix up.
+
 **Writing → Learning** — stroke-order playback for every single kana, drawn one stroke at a
 time. Writing kana by hand is the fastest way to stop confusing them. The script
 picker also has a small hand-picked kanji set ([`data/kanji.json`](data/kanji.json)),
 shown with the word each character was taken from — 上 alone has no one reading,
 so it is labelled and spoken as 上手 じょうず. Each kanji also carries an
 `origin`: how its parts make the meaning, and which part only gives the sound.
-`check.js` fails on a kanji without one.
+`check.js` fails on a kanji without one. In the kanji picker the radicals come
+first and the kanji follow in course order, each showing its parts as chips —
+tap one to jump to it. A radical shows what it's a picture of and which kanji
+in the deck use it.
 
 **Words → Browse** — the whole library in one list. Mostly a proofreading tool: after
 adding words, check here that the furigana lines up and the derived romaji looks
@@ -298,6 +311,23 @@ labels it in the picker; it is deliberately *not* the slice of the word's
 reading that lines up with it, because for a jukujikun word like 上手 or 下手
 no such slice exists and writing one down teaches a reading that isn't real.
 That is what `note` is for.
+
+Every kanji also lists its `parts` — `[]` for one that is a single picture:
+
+```json
+"parts": ["亻", "重", "力"]
+"parts": ["日", { "char": "寺", "sound": "じ", "as": "a temple" }]
+"parts": [{ "char": "月", "as": "meat" }, "又", "示"]
+```
+
+A plain part must be in [`data/radicals.json`](data/radicals.json) or be
+another kanji in `kanji.json`; the course then puts it first. `sound` marks the
+half that only gives the reading, `as` says what a part means *here* when that
+isn't its own meaning. A radical entry needs `meaning`, `logic` (what the shape
+is a picture of) and `spot` (where it sits, what it signals, examples). A
+radical KanjiVG has no file for borrows its strokes from a kanji instead:
+`"strokesFrom": "簡", "strokeCount": 6` for ⺮. Rerun `gen_strokes.py` after
+adding radicals, too.
 
 ## Tests
 

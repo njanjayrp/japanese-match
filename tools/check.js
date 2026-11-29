@@ -20,6 +20,7 @@ const strokes = JSON.parse(read("data/strokes.json"));
 const sheets = JSON.parse(read("data/sheets.json"));
 const kanji = JSON.parse(read("data/kanji.json"));
 const revision = JSON.parse(read("data/revision.json"));
+const radicals = JSON.parse(read("data/radicals.json"));
 Romaji.init(kana.kana);
 
 /**
@@ -320,6 +321,72 @@ for (const k of quizzed) {
 }
 console.log(`  ${kanji.length} kanji, ${kanji.reduce((n, k) => n + (strokes.strokes[k.char] || []).length, 0)} strokes, ` +
             `${quizzed.length} in the kana quiz`);
+
+// ── 9b. Radicals and the parts of each kanji ────────────────────────────────
+console.log("parts");
+const radicalChars = new Set();
+for (const r of radicals) {
+    if ([...r.char].length !== 1) fail(`radical "${r.char}": not a single character`);
+    if (radicalChars.has(r.char)) fail(`duplicate radical: ${r.char}`);
+    radicalChars.add(r.char);
+    // A kanji in the deck is its own entry; listing it twice would teach it twice.
+    if (seenKanji.has(r.char)) fail(`${r.char} is in both radicals.json and kanji.json`);
+    // logic is the picture behind the shape, spot where it turns up — the two
+    // things that make a radical memorable rather than a label.
+    for (const field of ["meaning", "logic", "spot"]) {
+        if (!r[field]) fail(`radical ${r.char}: missing ${field}`);
+    }
+    if (!strokes.strokes[r.char]) fail(`radical ${r.char}: no stroke data — rerun tools/gen_strokes.py`);
+    if (r.strokesFrom && strokes.strokes[r.char] && strokes.strokes[r.char].length !== r.strokeCount) {
+        fail(`radical ${r.char}: borrows ${r.strokeCount} strokes from ${r.strokesFrom} but has ` +
+             `${strokes.strokes[r.char].length}`);
+    }
+}
+const partChar = p => typeof p === "string" ? p : p && p.char;
+for (const k of kanji) {
+    if (!Array.isArray(k.parts)) { fail(`${k.char}: missing parts (use [] for a kanji that is one picture)`); continue; }
+    for (const p of k.parts) {
+        const c = partChar(p);
+        if (!c || [...c].length !== 1) { fail(`${k.char}: part ${JSON.stringify(p)} is not one character`); continue; }
+        if (c === k.char) fail(`${k.char}: lists itself as a part`);
+        if (typeof p === "object") {
+            for (const key of Object.keys(p)) {
+                if (!["char", "sound", "as"].includes(key)) fail(`${k.char}: part ${c} has unknown field "${key}"`);
+            }
+            if (p.sound && ![...p.sound].every(ch => Romaji.isKana(ch))) {
+                fail(`${k.char}: part ${c} sound "${p.sound}" isn't pure kana`);
+            }
+        }
+        // A sound part only gives the reading, so it needn't be taught; any
+        // other part must be a radical or a kanji, or its chip has no meaning.
+        const known = radicalChars.has(c) || seenKanji.has(c);
+        if (!known && !(typeof p === "object" && (p.sound || p.as))) {
+            fail(`${k.char}: part ${c} is neither in radicals.json nor kanji.json`);
+        }
+    }
+}
+// The course order has to put every part before the kanji built from it.
+const Parts = new Function(read("js/parts.js") + "\n;return Parts;")();
+Parts.init(kanji, radicals, strokes);
+const order = Parts.order();
+const rankOf = new Map(order.map((x, i) => [x.char, i]));
+for (const k of kanji) {
+    for (const p of k.parts || []) {
+        const c = partChar(p);
+        if (rankOf.has(c) && rankOf.get(c) > rankOf.get(k.char)) {
+            fail(`${k.char}: comes before its part ${c} in the course — is there a cycle?`);
+        }
+    }
+}
+const unused = radicals.filter(r => !Parts.usedIn(r.char).length).map(r => r.char);
+if (unused.length) console.log(`  ! radicals no kanji uses yet: ${unused.join(" ")}`);
+const levels = {};
+for (const x of order) {
+    const key = x.kind === "radical" ? "radicals" : `kanji depth ${x.depth}`;
+    levels[key] = (levels[key] || 0) + 1;
+}
+console.log(`  ${radicals.length} radicals, ${kanji.filter(k => (k.parts || []).length).length} kanji ` +
+            `broken into parts · ` + Object.entries(levels).map(([k, n]) => `${k}: ${n}`).join(", "));
 
 // ── 10. Revision questions ──────────────────────────────────────────────────
 console.log("revision");

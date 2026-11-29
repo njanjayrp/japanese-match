@@ -7,6 +7,7 @@ const App = (() => {
         words:  () => WordMode,
         kana:   () => KanaGame,
         adj:    () => AdjGame,
+        kanji:  () => KanjiQuiz,
         write:  () => StrokeMode,
         browse: () => BrowseMode,
         cheat:  () => CheatMode,
@@ -25,6 +26,7 @@ const App = (() => {
         ] },
         { id: "writing", label: "Writing", modes: [
             { id: "kana",  label: "Practice" },
+            { id: "kanji", label: "Kanji" },
             { id: "write", label: "Learning" },
         ] },
         { id: "grammar", label: "Grammar", modes: [
@@ -36,21 +38,24 @@ const App = (() => {
     let mode = "words";
 
     async function boot() {
-        const [kanaData, words, strokeData, sheets, kanji, revision] = await Promise.all([
+        const [kanaData, words, strokeData, sheets, kanji, revision, radicals] = await Promise.all([
             loadJSON("data/kana.json"),
             loadJSON("data/words.json").catch(() => []),
             loadJSON("data/strokes.json").catch(() => ({ strokes: {} })),
             loadJSON("data/sheets.json").catch(() => []),
             loadJSON("data/kanji.json").catch(() => []),
             loadJSON("data/revision.json").catch(() => []),
+            loadJSON("data/radicals.json").catch(() => []),
         ]);
 
         Romaji.init(kanaData.kana);
         Speech.init();
+        Parts.init(kanji, radicals, strokeData);
 
         WordMode.init(words);
         KanaGame.init(kanaData, kanji);
         AdjGame.init(words);
+        KanjiQuiz.init();
         StrokeMode.init(kanaData, strokeData, kanji);
         BrowseMode.init(words);
         CheatMode.init(sheets);

@@ -1,0 +1,316 @@
+[
+    {
+        "char": "亻",
+        "meaning": "person",
+        "logic": "人 standing up straight so it fits down the left side.",
+        "spot": "Left side. Something a person is or does: 何, 働, 休 (a person leaning on a tree — rest)."
+    },
+    {
+        "char": "儿",
+        "meaning": "legs",
+        "logic": "The two legs of 人, tucked under something.",
+        "spot": "Bottom. Puts legs on whatever sits above it: 見 is an eye on legs, 兄 a mouth on legs."
+    },
+    {
+        "char": "氵",
+        "meaning": "water",
+        "logic": "水 boiled down to three drops on the left.",
+        "spot": "Left side. Anything liquid or wet: 海, 港, 涼, also 酒 sake and 泳 swim."
+    },
+    {
+        "char": "冫",
+        "meaning": "ice",
+        "logic": "Two drops instead of three: water that has lost a drop and frozen.",
+        "spot": "Left side or bottom. Cold: 冬, 冷たい. Count the drops — three is water, two is ice."
+    },
+    {
+        "char": "艹",
+        "meaning": "plants",
+        "logic": "Two sprouting blades of grass side by side, from the old 艸.",
+        "spot": "Always on top. Plants and what grows: 花, 葉, 茶 tea."
+    },
+    {
+        "char": "⺮",
+        "meaning": "bamboo",
+        "logic": "竹 bamboo squashed onto the top: two stalks with leaves hanging down.",
+        "spot": "Always on top. Things once made of bamboo — writing strips, tubes, chopsticks: 簡, 節, 箸.",
+        "strokesFrom": "簡",
+        "strokeCount": 6
+    },
+    {
+        "char": "木",
+        "meaning": "tree",
+        "logic": "A trunk, branches reaching up and roots spreading down.",
+        "spot": "Left side or bottom. Wood and trees: 本, 葉. Two make 林 a grove, three 森 a forest."
+    },
+    {
+        "char": "禾",
+        "meaning": "grain",
+        "logic": "木 with the top stroke bent over: a rice plant whose head droops with ripe grain.",
+        "spot": "Left side or top. Harvest and crops: 秋, 季, 私 (my share of the grain — I)."
+    },
+    {
+        "char": "火",
+        "meaning": "fire",
+        "logic": "Flames rising in the middle, sparks flying off both sides.",
+        "spot": "Left side. Heat and burning: 秋, 焼. At the bottom it flattens to four dots, 灬."
+    },
+    {
+        "char": "女",
+        "meaning": "woman",
+        "logic": "A woman kneeling, arms crossed in front of her.",
+        "spot": "Left side. Family and feelings: 好, 姉, 妹, 嫌."
+    },
+    {
+        "char": "子",
+        "meaning": "child",
+        "logic": "A swaddled baby — big head, arms out, legs wrapped into one stroke.",
+        "spot": "Children and the young: 好, 季, 学."
+    },
+    {
+        "char": "大",
+        "meaning": "big",
+        "logic": "A person standing with arms and legs spread as wide as they go.",
+        "spot": "Add a line overhead and you get 天 sky; add a dot and you get 犬 dog."
+    },
+    {
+        "char": "小",
+        "meaning": "small",
+        "logic": "One stroke with two little dots split off it: cut into small bits.",
+        "spot": "少 is 小 with one more bit taken away."
+    },
+    {
+        "char": "夕",
+        "meaning": "evening",
+        "logic": "A crescent moon just rising — 月 with a stroke missing.",
+        "spot": "Evening and night: 外, 多, 夜 night."
+    },
+    {
+        "char": "目",
+        "meaning": "eye",
+        "logic": "An eye turned upright: the outline with the iris lines inside.",
+        "spot": "Seeing: 見. Lying on its side on top of a kanji it becomes 罒."
+    },
+    {
+        "char": "罒",
+        "meaning": "net",
+        "logic": "A net with its mesh — the same shape as an eye lying down.",
+        "spot": "Top. Catching and holding: 買 (a net over a shell — buying)."
+    },
+    {
+        "char": "貝",
+        "meaning": "shell, money",
+        "logic": "A cowrie shell with its slit. Cowries were the first money in China.",
+        "spot": "Bottom or left. Money and value: 買, 貸 lend, 費 cost."
+    },
+    {
+        "char": "門",
+        "meaning": "gate",
+        "logic": "Two swinging doors in a frame.",
+        "spot": "Wraps around the kanji. Openings and gaps: 間, 聞 hear (an ear at the gate), 開 open."
+    },
+    {
+        "char": "宀",
+        "meaning": "roof",
+        "logic": "A house roof with the chimney dot on top.",
+        "spot": "Top. Buildings and what is under a roof: 家, 字, 安 calm (a woman at home)."
+    },
+    {
+        "char": "冖",
+        "meaning": "lid, cover",
+        "logic": "A cloth thrown over something — 宀 without its chimney.",
+        "spot": "Top. Covering: 学, 写 copy."
+    },
+    {
+        "char": "穴",
+        "meaning": "hole, cave",
+        "logic": "A roof (宀) over 八 two walls parting: the mouth of a cave.",
+        "spot": "Top. Holes and hollows: 空 (the hollow overhead — sky), 窓 window."
+    },
+    {
+        "char": "辶",
+        "meaning": "road, movement",
+        "logic": "A foot walking along a road; the long tail is the road running under the kanji.",
+        "spot": "Wraps bottom-left. Movement, speed and distance: 近, 遠, 速, 遅, 週."
+    },
+    {
+        "char": "彳",
+        "meaning": "step, going",
+        "logic": "The left half of 行, a crossroads — a person taking a step.",
+        "spot": "Left side. Going and walking: 後, 待 wait."
+    },
+    {
+        "char": "夂",
+        "meaning": "dragging foot",
+        "logic": "A foot seen from behind, trailing — walking slowly.",
+        "spot": "Top or bottom. Arriving late, slowness: 後, 冬, 夏."
+    },
+    {
+        "char": "刂",
+        "meaning": "blade, knife",
+        "logic": "刀 a knife stood upright to fit down the right side.",
+        "spot": "Right side. Cutting: 刺, 前, 別 separate."
+    },
+    {
+        "char": "力",
+        "meaning": "strength",
+        "logic": "An arm flexing — or a plough dug into the ground.",
+        "spot": "Effort and work: 勉, 働, 男 man (strength in the field)."
+    },
+    {
+        "char": "弓",
+        "meaning": "bow",
+        "logic": "A bow drawn side on, with its curve.",
+        "spot": "Left side. Bows and pulling: 強, 引 pull."
+    },
+    {
+        "char": "虫",
+        "meaning": "insect",
+        "logic": "A snake or worm with a big head.",
+        "spot": "Insects and creeping things: 強, 蚊 mosquito."
+    },
+    {
+        "char": "羽",
+        "meaning": "feathers, wings",
+        "logic": "Two wings side by side.",
+        "spot": "Top. Flying and feathers: 曜, 習 learn (a chick trying its wings again and again)."
+    },
+    {
+        "char": "隹",
+        "meaning": "bird",
+        "logic": "A short-tailed bird: head, and the vertical lines are its feathers.",
+        "spot": "Right side or bottom. Birds: 曜, 集 gather (birds on a tree)."
+    },
+    {
+        "char": "羊",
+        "meaning": "sheep",
+        "logic": "Horns on top, a woolly body underneath.",
+        "spot": "Sheep and goodness: 遅, 美 beautiful (a big sheep — a fine one)."
+    },
+    {
+        "char": "豕",
+        "meaning": "pig",
+        "logic": "A pig on its hind legs: head on top, belly, legs and tail.",
+        "spot": "家: a pig under the roof — a home."
+    },
+    {
+        "char": "馬",
+        "meaning": "horse",
+        "logic": "A rearing horse: the lines are the mane, the four dots its legs.",
+        "spot": "Left side. Horses: 験 (examining a horse), 駅 station (once a post-horse stop)."
+    },
+    {
+        "char": "糸",
+        "meaning": "thread",
+        "logic": "A twisted skein of silk: 幺 a twist on top of 小 loose ends.",
+        "spot": "Left side. Thread, cloth and links: 紅, 細 thin, 紙 paper."
+    },
+    {
+        "char": "幺",
+        "meaning": "short thread",
+        "logic": "A short twist of silk — two loops.",
+        "spot": "Tying and tiny things: 後 (feet tied — falling behind). Two of them make 糸."
+    },
+    {
+        "char": "言",
+        "meaning": "words, say",
+        "logic": "A mouth (口) with lines of speech coming out above it.",
+        "spot": "Left side. Speaking and language: 試, 話 talk, 語 language."
+    },
+    {
+        "char": "示",
+        "meaning": "altar",
+        "logic": "A stone altar with offerings dripping down its sides.",
+        "spot": "Bottom here; on the left it shrinks to 礻. Gods and rites: 祭, 神 god."
+    },
+    {
+        "char": "又",
+        "meaning": "hand",
+        "logic": "A right hand reaching, drawn very simply.",
+        "spot": "Holding and doing: 祭, 友 friend (two hands)."
+    },
+    {
+        "char": "ナ",
+        "meaning": "hand",
+        "logic": "A hand reaching out — the same shape as katakana ナ.",
+        "spot": "Top-left. 右 and 左. In 右 the slanting stroke goes first; in 左 the flat one does."
+    },
+    {
+        "char": "ヨ",
+        "meaning": "hand holding something",
+        "logic": "Fingers of a hand seen from the side — the same shape as katakana ヨ.",
+        "spot": "雪: a hand with a broom sweeping away what fell."
+    },
+    {
+        "char": "工",
+        "meaning": "craft, tool",
+        "logic": "A carpenter's square — or a beam between floor and ceiling.",
+        "spot": "Making things. Often just gives the sound こう / く: 紅, 空."
+    },
+    {
+        "char": "卜",
+        "meaning": "divination",
+        "logic": "The crack that appears on a heated bone when you read the future in it.",
+        "spot": "Fortune-telling: 外, 占 fortune."
+    },
+    {
+        "char": "厶",
+        "meaning": "private, elbow",
+        "logic": "An elbow bent in to keep something to yourself.",
+        "spot": "台, 強, 私 I (my share)."
+    },
+    {
+        "char": "尸",
+        "meaning": "body",
+        "logic": "A body bent over, lying flat.",
+        "spot": "Top-left. Bodies and buildings: 遅, 屋 shop, 居 be."
+    },
+    {
+        "char": "自",
+        "meaning": "self, nose",
+        "logic": "A nose. In Japan you point at your nose to say 'me'.",
+        "spot": "Self: 自分 oneself. In 夏 it is the head of a whole person."
+    },
+    {
+        "char": "气",
+        "meaning": "vapour",
+        "logic": "Wisps of steam rising in layers.",
+        "spot": "Air and gas: 気."
+    },
+    {
+        "char": "云",
+        "meaning": "cloud",
+        "logic": "Swirling vapour. It once meant cloud alone; 雨 was put on top to make 雲.",
+        "spot": "曇: the sun behind a cloud."
+    },
+    {
+        "char": "朿",
+        "meaning": "thorn",
+        "logic": "木 a tree with a spike sticking out of it.",
+        "spot": "Sharp things: 刺 (thorn + blade — pierce)."
+    },
+    {
+        "char": "世",
+        "meaning": "generation, world",
+        "logic": "Three 十 tens joined: thirty years, one generation.",
+        "spot": "葉: leaves, which come back each generation."
+    },
+    {
+        "char": "方",
+        "meaning": "direction",
+        "logic": "A person with arms stretched pointing two ways — or a flag on a pole.",
+        "spot": "In 旅 it draws a flag flying over marching people."
+    },
+    {
+        "char": "化",
+        "meaning": "change",
+        "logic": "A person standing (亻) next to one upside down (匕): turning into something else.",
+        "spot": "花: the part of a plant that changes — the flower."
+    },
+    {
+        "char": "阝",
+        "meaning": "village, hill",
+        "logic": "On the left it is a hill (阜, steps cut in a slope); on the right a village (邑).",
+        "spot": "Left = hill: 隣 (and 階 stairs). Right = village: 都 capital."
+    }
+]

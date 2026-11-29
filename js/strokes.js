@@ -16,6 +16,7 @@ const StrokeMode = (() => {
     let kana = [];
     let kanji = [];
     let current = null;
+    let buttons = new Map();// char → its picker button
     let timers = [];
     let script = "hiragana";
     let set = "base";
@@ -28,7 +29,7 @@ const StrokeMode = (() => {
         strokes = strokeData.strokes || {};
 
         for (const id of ["write-script", "write-set", "stroke-paths", "write-char",
-                          "write-romaji", "write-count", "write-origin", "write-note", "write-replay",
+                          "write-romaji", "write-count", "write-parts", "write-origin", "write-note", "write-replay",
                           "write-picker", "write-speak"]) {
             el[id] = document.getElementById(id);
         }
@@ -47,6 +48,15 @@ const StrokeMode = (() => {
         });
         el["write-replay"].addEventListener("click", () => current && play(current));
         el["write-speak"].addEventListener("click", () => current && Speech.say(saidAs(current)));
+        // A part is a shortcut to that part's own page: from 休 to 亻 and back.
+        el["write-parts"].addEventListener("click", e => {
+            const chip = e.target.closest("[data-char]");
+            const btn = chip && buttons.get(chip.dataset.char);
+            if (btn) {
+                btn.click();
+                btn.scrollIntoView({ block: "nearest" });
+            }
+        });
 
         buildPicker();
     }
@@ -54,6 +64,11 @@ const StrokeMode = (() => {
     // A kanji entry carries the word it was taken from; a kana entry doesn't.
     function isKanji(k) {
         return !!k.wordKana;
+    }
+
+    // A radical carries the picture behind it instead.
+    function isRadical(k) {
+        return !!k.logic;
     }
 
     // 上 on its own is read ue or jou depending on the word, and no voice
@@ -68,7 +83,9 @@ const StrokeMode = (() => {
     }
 
     function pool() {
-        if (script === "kanji") return kanji.filter(k => strokes[k.char]);
+        // Radicals first, then kanji from the simplest up, each after its
+        // parts — the order Parts works out.
+        if (script === "kanji") return Parts.order().map(x => x.entry).filter(k => strokes[k.char]);
         const types = set === "base"
             ? new Set(["base"])
             : new Set(["base", "dakuten", "handakuten", "small"]);
@@ -82,19 +99,41 @@ const StrokeMode = (() => {
         syncSetPicker();
         const box = el["write-picker"];
         box.innerHTML = "";
+        buttons = new Map();
         const list = pool();
+        let section = null;
         for (const k of list) {
+            const head = script === "kanji" ? sectionOf(k) : null;
+            if (head && head !== section) {
+                section = head;
+                const h = document.createElement("div");
+                h.className = "pick-section";
+                h.textContent = head;
+                box.appendChild(h);
+            }
             const btn = document.createElement("button");
             btn.className = "pick";
+            const label = isRadical(k) ? k.meaning.split(",")[0] : k.romaji;
             btn.innerHTML = `<span class="pick-char">${Furigana.esc(k.char)}</span>` +
-                            `<span class="pick-romaji">${Furigana.esc(k.romaji)}</span>`;
+                            `<span class="pick-romaji">${Furigana.esc(label)}</span>`;
             btn.addEventListener("click", () => select(k, btn));
+            buttons.set(k.char, btn);
             box.appendChild(btn);
         }
         // Preselect the first sign but stay silent — nobody wants the page
         // reading a kana at them the moment it loads.
         const first = list[0];
-        if (first) select(first, box.firstElementChild, { silent: true });
+        if (first) select(first, buttons.get(first.char), { silent: true });
+    }
+
+    // The steps up the ladder: radicals, kanji that are a single picture,
+    // kanji built from radicals, kanji built from other kanji.
+    function sectionOf(k) {
+        const item = Parts.get(k.char);
+        if (!item || item.kind === "radical") return "Radicals";
+        if (item.depth === 0) return "Simple kanji";
+        if (item.depth === 1) return "Kanji from radicals";
+        return "Kanji from kanji";
     }
 
     function select(k, btn, { silent = false } = {}) {
@@ -106,20 +145,34 @@ const StrokeMode = (() => {
         // alone has no single reading to show.
         el["write-romaji"].textContent = isKanji(k)
             ? `${Romaji.toRomaji(k.wordKana)} — ${k.wordEnglish}`
-            : k.romaji;
+            : isRadical(k) ? k.meaning : k.romaji;
         const n = (strokes[k.char] || []).length;
         const count = n === 1 ? "1 stroke" : `${n} strokes`;
-        el["write-count"].textContent = isKanji(k) ? `${count} · ${k.meaning}` : count;
+        el["write-count"].textContent = isKanji(k) ? `${count} · ${k.meaning}`
+            : isRadical(k) ? `${count} · radical` : count;
+        // What it is made of, or for a radical, what it goes on to make.
+        const used = isRadical(k) ? Parts.usedIn(k.char) : [];
+        el["write-parts"].innerHTML = isKanji(k) ? Parts.chips(k.char)
+            : used.length ? `<span class="parts-label">In</span>` + used.map(x =>
+                `<button class="part" data-char="${Furigana.esc(x.char)}">` +
+                `<b>${Furigana.esc(x.char)}</b><span>${Furigana.esc(x.meaning.split(",")[0])}</span></button>`
+              ).join("")
+            : "";
+        el["write-parts"].hidden = !el["write-parts"].innerHTML;
+        el["write-speak"].hidden = isRadical(k);
         // Several of these words are jukujikun: the compound has a reading of
         // its own, and splitting it across the characters teaches a reading
         // that doesn't exist. The note is where that gets said.
         // How the character is built from its parts. Kana have none.
-        el["write-origin"].textContent = k.origin || "";
-        el["write-origin"].hidden = !k.origin;
-        el["write-note"].textContent = k.note || "";
-        el["write-note"].hidden = !k.note;
+        // A radical's picture and where it turns up sit in the same two lines.
+        const origin = k.origin || k.logic || "";
+        const note = k.note || k.spot || "";
+        el["write-origin"].textContent = origin;
+        el["write-origin"].hidden = !origin;
+        el["write-note"].textContent = note;
+        el["write-note"].hidden = !note;
         play(k);
-        if (!silent) Speech.say(saidAs(k));
+        if (!silent && !isRadical(k)) Speech.say(saidAs(k));
     }
 
     // Writing it once is easy to miss. Play the whole sign LOOPS times, pausing

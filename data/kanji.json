@@ -4,6 +4,7 @@
         "romaji": "ue / jou",
         "meaning": "above, up",
         "origin": "A short mark above a long line. The long stroke is a baseline; whatever sits over it is above.",
+        "parts": [],
         "word": "上",
         "wordKana": "うえ",
         "wordEnglish": "above, on top",
@@ -22,6 +23,7 @@
         "romaji": "shita / ka",
         "meaning": "below, down",
         "origin": "The same drawing flipped: a mark below the line.",
+        "parts": [],
         "word": "下",
         "wordKana": "した",
         "wordEnglish": "below, under",
@@ -40,6 +42,7 @@
         "romaji": "te",
         "meaning": "hand",
         "origin": "A drawing of a hand — the crossing strokes are the fingers, the hooked downstroke the arm. On the left of other kanji it shrinks to 扌.",
+        "parts": [],
         "word": "手",
         "wordKana": "て",
         "wordEnglish": "hand",
@@ -50,6 +53,10 @@
         "romaji": "su / kou",
         "meaning": "fond of, like",
         "origin": "女 woman + 子 child: a mother holding her child — what you love.",
+        "parts": [
+            "女",
+            "子"
+        ],
         "word": "好き",
         "wordKana": "すき",
         "wordEnglish": "liked / favourite",
@@ -60,6 +67,13 @@
         "romaji": "kira / ken",
         "meaning": "dislike, hate",
         "origin": "女 woman + 兼 (a hand holding two stalks), which gives the sound けん. 女 is the meaning side, as in a number of old characters for feelings.",
+        "parts": [
+            "女",
+            {
+                "char": "兼",
+                "sound": "けん"
+            }
+        ],
         "word": "嫌い",
         "wordKana": "きらい",
         "wordEnglish": "disliked",
@@ -70,6 +84,7 @@
         "romaji": "hito / jin",
         "meaning": "person",
         "origin": "A person seen from the side: two legs, leaning forward as they walk. On the left of other kanji it stands up straight as 亻.",
+        "parts": [],
         "quiz": true,
         "word": "人",
         "wordKana": "ひと",
@@ -81,6 +96,7 @@
         "romaji": "yama / san",
         "meaning": "mountain",
         "origin": "Three peaks: a mountain range drawn as simply as possible.",
+        "parts": [],
         "quiz": true,
         "word": "山",
         "wordKana": "やま",
@@ -92,6 +108,7 @@
         "romaji": "kawa / sen",
         "meaning": "river",
         "origin": "Water flowing between two banks — three lines running downhill.",
+        "parts": [],
         "quiz": true,
         "word": "川",
         "wordKana": "かわ",
@@ -102,6 +119,7 @@
         "romaji": "mizu / sui",
         "meaning": "water",
         "origin": "A stream down the middle with splashes on either side. On the left of other kanji it becomes three drops, 氵: 海, 港, 涼.",
+        "parts": [],
         "quiz": true,
         "word": "水",
         "wordKana": "みず",
@@ -113,6 +131,7 @@
         "romaji": "tsuki / getsu",
         "meaning": "moon, month",
         "origin": "A crescent moon. Inside other kanji the same shape is often a squeezed 肉, flesh, and has nothing to do with the moon — as in 祭.",
+        "parts": [],
         "quiz": true,
         "word": "月",
         "wordKana": "つき",
@@ -124,6 +143,13 @@
         "romaji": "sora / kuu",
         "meaning": "sky, empty",
         "origin": "穴 a hole or cave + 工, which gives the sound くう: the hollow overhead — empty, and the sky.",
+        "parts": [
+            "穴",
+            {
+                "char": "工",
+                "sound": "くう"
+            }
+        ],
         "quiz": true,
         "word": "空",
         "wordKana": "そら",
@@ -134,6 +160,7 @@
         "romaji": "ame / u",
         "meaning": "rain",
         "origin": "The top line is the sky, the frame a cloud hanging from it, and the four dots drops falling. On top of other kanji it marks weather: 雪, 雲, 曇.",
+        "parts": [],
         "quiz": true,
         "word": "雨",
         "wordKana": "あめ",
@@ -145,6 +172,14 @@
         "romaji": "hana / ka",
         "meaning": "flower",
         "origin": "艹 plants + 化 change, which also gives the sound か: the part of a plant that changes — the flower.",
+        "parts": [
+            "艹",
+            {
+                "char": "化",
+                "sound": "か",
+                "as": "change"
+            }
+        ],
         "quiz": true,
         "word": "花",
         "wordKana": "はな",
@@ -156,6 +191,7 @@
         "romaji": "kuruma / sha",
         "meaning": "car, wheel",
         "origin": "A cart seen from above: the box in the middle, the axle running through it, the two wheels at top and bottom.",
+        "parts": [],
         "quiz": true,
         "word": "車",
         "wordKana": "くるま",
@@ -167,6 +203,9 @@
         "romaji": "hon",
         "meaning": "book, origin",
         "origin": "木 a tree with a stroke across its foot marking the root — the origin of something. Book came later.",
+        "parts": [
+            "木"
+        ],
         "quiz": true,
         "word": "本",
         "wordKana": "ほん",
@@ -178,6 +217,7 @@
         "romaji": "sakana / gyo",
         "meaning": "fish",
         "origin": "A fish standing on its tail: head on top, scaled body in the middle, and the four dots are the tail fin — not fire, though they look the same.",
+        "parts": [],
         "quiz": true,
         "word": "魚",
         "wordKana": "さかな",
@@ -188,6 +228,9 @@
         "romaji": "inu / ken",
         "meaning": "dog",
         "origin": "Once a drawing of a dog. Today it is 大 with a dot — read the dot as the ear.",
+        "parts": [
+            "大"
+        ],
         "quiz": true,
         "word": "犬",
         "wordKana": "いぬ",
@@ -198,6 +241,7 @@
         "romaji": "kuchi / kou",
         "meaning": "mouth",
         "origin": "An open mouth. It also means any opening: 入口 いりぐち, the way in.",
+        "parts": [],
         "quiz": true,
         "word": "口",
         "wordKana": "くち",
@@ -209,6 +253,7 @@
         "romaji": "mimi / ji",
         "meaning": "ear",
         "origin": "A drawing of an ear, the lobe at the bottom.",
+        "parts": [],
         "quiz": true,
         "word": "耳",
         "wordKana": "みみ",
@@ -219,6 +264,7 @@
         "romaji": "ashi / soku",
         "meaning": "foot, leg",
         "origin": "The box on top is the knee, the rest is the leg and the foot below it.",
+        "parts": [],
         "quiz": true,
         "word": "足",
         "wordKana": "あし",
@@ -229,6 +275,7 @@
         "romaji": "naka / chuu",
         "meaning": "middle, inside",
         "origin": "A line straight through the middle of a box — originally a banner pole planted in the centre of a camp.",
+        "parts": [],
         "quiz": true,
         "word": "中",
         "wordKana": "なか",
@@ -240,6 +287,10 @@
         "romaji": "soto / gai",
         "meaning": "outside",
         "origin": "夕 evening + 卜, the crack read in a divination bone. The traditional explanation: divining in the evening was outside the proper time — so, outside.",
+        "parts": [
+            "夕",
+            "卜"
+        ],
         "quiz": true,
         "word": "外",
         "wordKana": "そと",
@@ -251,6 +302,13 @@
         "romaji": "mae / zen",
         "meaning": "front, before",
         "origin": "The top was a foot (止) and the 月 a boat (舟): moving forward in a boat — the front, ahead. 刂, a blade, was added later. None of the parts still looks like what it was.",
+        "parts": [
+            {
+                "char": "月",
+                "as": "a boat (once 舟)"
+            },
+            "刂"
+        ],
         "quiz": true,
         "word": "前",
         "wordKana": "まえ",
@@ -262,6 +320,10 @@
         "romaji": "migi / u",
         "meaning": "right",
         "origin": "The top is a hand (ナ) and 口 a mouth: the hand that feeds you — the right one.",
+        "parts": [
+            "ナ",
+            "口"
+        ],
         "quiz": true,
         "word": "右",
         "wordKana": "みぎ",
@@ -272,6 +334,10 @@
         "romaji": "hidari / sa",
         "meaning": "left",
         "origin": "The same hand (ナ) with 工, a carpenter's square: the hand that holds the work steady while the right one does it.",
+        "parts": [
+            "ナ",
+            "工"
+        ],
         "quiz": true,
         "word": "左",
         "wordKana": "ひだり",
@@ -283,6 +349,10 @@
         "romaji": "aida / kan",
         "meaning": "between, interval",
         "origin": "門 a gate + 日 the sun: light showing through the gap between the doors — a gap, the space between. The old form had the moon (閒) instead.",
+        "parts": [
+            "門",
+            "日"
+        ],
         "quiz": true,
         "word": "間",
         "wordKana": "あいだ",
@@ -294,6 +364,13 @@
         "romaji": "tonari / rin",
         "meaning": "next door, adjacent",
         "origin": "阝 + 粦, which gives the sound りん. In the older form 鄰 the 阝 sat on the right, where it means a village: the people next door.",
+        "parts": [
+            "阝",
+            {
+                "char": "粦",
+                "sound": "りん"
+            }
+        ],
         "quiz": true,
         "word": "隣",
         "wordKana": "となり",
@@ -305,6 +382,11 @@
         "romaji": "ushiro / go / ato",
         "meaning": "back, behind, after",
         "origin": "彳 a road + 幺 a thread + 夂 a dragging foot: walking with your feet tied, so you fall behind — behind, after.",
+        "parts": [
+            "彳",
+            "幺",
+            "夂"
+        ],
         "word": "後ろ",
         "wordKana": "うしろ",
         "wordEnglish": "back, behind",
@@ -315,6 +397,14 @@
         "romaji": "chika / kin",
         "meaning": "near, close",
         "origin": "辶 the road + 斤 an axe, which only gives the sound きん: not far along the road. 辶 carries the distance and speed words: 近, 遠, 速, 遅.",
+        "parts": [
+            "辶",
+            {
+                "char": "斤",
+                "sound": "きん",
+                "as": "an axe"
+            }
+        ],
         "word": "近く",
         "wordKana": "ちかく",
         "wordEnglish": "near, nearby",
@@ -325,6 +415,10 @@
         "romaji": "ka / bai",
         "meaning": "buy",
         "origin": "罒 a net over 貝 a cowrie shell — shells were money. Netting valuables: to buy. 貝 runs through most of the money kanji.",
+        "parts": [
+            "罒",
+            "貝"
+        ],
         "word": "買います",
         "wordKana": "かいます",
         "wordEnglish": "to buy",
@@ -335,6 +429,12 @@
         "romaji": "tabi / ryo",
         "meaning": "journey, travel",
         "origin": "A flag (the 方 side and the top) flying over people: a band marching under a banner. It meant a troop first, then a journey.",
+        "parts": [
+            {
+                "char": "方",
+                "as": "a flag"
+            }
+        ],
         "word": "旅行",
         "wordKana": "りょこう",
         "wordEnglish": "trip",
@@ -345,6 +445,9 @@
         "romaji": "i / kou / gyou",
         "meaning": "go, line",
         "origin": "A crossroads seen from above, split into two halves (彳 and 亍): where you go.",
+        "parts": [
+            "彳"
+        ],
         "word": "行きます",
         "wordKana": "いきます",
         "wordEnglish": "to go",
@@ -355,6 +458,11 @@
         "romaji": "hatara / dou",
         "meaning": "work",
         "origin": "Made in Japan, not China: 亻 a person + 動 move — a person in motion, working. 動 is itself 重 heavy + 力 strength.",
+        "parts": [
+            "亻",
+            "重",
+            "力"
+        ],
         "word": "働きます",
         "wordKana": "はたらきます",
         "wordEnglish": "to work",
@@ -365,6 +473,13 @@
         "romaji": "ben",
         "meaning": "effort, diligence",
         "origin": "力 strength + 免, which gives the sound べん: straining your strength — effort.",
+        "parts": [
+            "力",
+            {
+                "char": "免",
+                "sound": "べん"
+            }
+        ],
         "word": "勉強します",
         "wordKana": "べんきょうします",
         "wordEnglish": "to study",
@@ -375,6 +490,11 @@
         "romaji": "tsuyo / kyou / gou",
         "meaning": "strong",
         "origin": "弓 a bow + 厶 + 虫 an insect. It first named a kind of insect, with 弘 giving the sound; strong is a borrowed meaning. A drawn bow is a fair hook to remember it by.",
+        "parts": [
+            "弓",
+            "厶",
+            "虫"
+        ],
         "word": "勉強します",
         "wordKana": "べんきょうします",
         "wordEnglish": "to study",
@@ -385,6 +505,7 @@
         "romaji": "ichi / hito",
         "meaning": "one",
         "origin": "One stroke for one.",
+        "parts": [],
         "word": "一",
         "wordKana": "いち",
         "wordEnglish": "one",
@@ -395,6 +516,7 @@
         "romaji": "ni / futa",
         "meaning": "two",
         "origin": "Two strokes for two, the bottom one longer.",
+        "parts": [],
         "word": "二",
         "wordKana": "に",
         "wordEnglish": "two",
@@ -405,6 +527,7 @@
         "romaji": "san / mi",
         "meaning": "three",
         "origin": "Three strokes for three, the middle one shortest.",
+        "parts": [],
         "word": "三",
         "wordKana": "さん",
         "wordEnglish": "three",
@@ -415,6 +538,7 @@
         "romaji": "shi / yon / yo",
         "meaning": "four",
         "origin": "Originally four lines, like 一 二 三. This shape — breath coming out of a mouth — was borrowed because four lines were too easy to misread.",
+        "parts": [],
         "word": "四",
         "wordKana": "よん",
         "wordEnglish": "four",
@@ -425,6 +549,7 @@
         "romaji": "go / itsu",
         "meaning": "five",
         "origin": "Originally an X between two lines, a sign for five. The X has been squared off into the middle strokes.",
+        "parts": [],
         "word": "五",
         "wordKana": "ご",
         "wordEnglish": "five",
@@ -435,6 +560,7 @@
         "romaji": "roku / mu",
         "meaning": "six",
         "origin": "Most likely a little hut — a roof on two posts — borrowed for its sound to write six.",
+        "parts": [],
         "word": "六",
         "wordKana": "ろく",
         "wordEnglish": "six",
@@ -445,6 +571,7 @@
         "romaji": "shichi / nana",
         "meaning": "seven",
         "origin": "Originally a cross meaning to cut (it is still inside 切). Borrowed for seven, with the tail bent so it couldn't be mistaken for 十.",
+        "parts": [],
         "word": "七",
         "wordKana": "なな",
         "wordEnglish": "seven",
@@ -455,6 +582,7 @@
         "romaji": "hachi / ya",
         "meaning": "eight",
         "origin": "Two strokes parting from each other — to divide (分 still has it on top). Borrowed for eight. It widens toward the bottom, which is why eight counts as lucky.",
+        "parts": [],
         "word": "八",
         "wordKana": "はち",
         "wordEnglish": "eight",
@@ -465,6 +593,7 @@
         "romaji": "kyuu / ku / kokono",
         "meaning": "nine",
         "origin": "Thought to be a bent arm, borrowed for nine.",
+        "parts": [],
         "word": "九",
         "wordKana": "きゅう",
         "wordEnglish": "nine",
@@ -475,6 +604,7 @@
         "romaji": "juu / too",
         "meaning": "ten",
         "origin": "Originally a vertical line with a knot in the middle — a knot on a counting cord. The knot grew into the crossbar.",
+        "parts": [],
         "word": "十",
         "wordKana": "じゅう",
         "wordEnglish": "ten",
@@ -485,6 +615,7 @@
         "romaji": "hi / ka / nichi / jitsu",
         "meaning": "day, sun",
         "origin": "The sun: a circle with a dot in the middle, squared off, the dot stretched into a line.",
+        "parts": [],
         "word": "今日",
         "wordKana": "きょう",
         "wordEnglish": "today",
@@ -495,6 +626,11 @@
         "romaji": "you",
         "meaning": "day of the week",
         "origin": "日 sun + 翟, a pheasant with bright feathers (羽 over 隹), which gives the sound よう: the shining bodies of the sky — sun, moon and five planets, the seven the weekdays are named after.",
+        "parts": [
+            "日",
+            "羽",
+            "隹"
+        ],
         "word": "月曜日",
         "wordKana": "げつようび",
         "wordEnglish": "Monday",
@@ -505,6 +641,14 @@
         "romaji": "toki / ji",
         "meaning": "time, hour",
         "origin": "日 sun + 寺 a temple, which gives the sound じ. The sun's movement measures time — and temple bells rang the hours, a handy hook.",
+        "parts": [
+            "日",
+            {
+                "char": "寺",
+                "sound": "じ",
+                "as": "a temple"
+            }
+        ],
         "word": "時間",
         "wordKana": "じかん",
         "wordEnglish": "time / hour",
@@ -515,6 +659,14 @@
         "romaji": "shuu",
         "meaning": "week",
         "origin": "辶 movement + 周 all the way round, which also gives the sound しゅう: one full round — a week.",
+        "parts": [
+            "辶",
+            {
+                "char": "周",
+                "sound": "しゅう",
+                "as": "all the way round"
+            }
+        ],
         "word": "今週",
         "wordKana": "こんしゅう",
         "wordEnglish": "this week",
@@ -525,6 +677,7 @@
         "romaji": "toshi / nen",
         "meaning": "year",
         "origin": "Originally 禾 ripe grain over 人 a person: someone carrying the harvest home. One harvest, one year.",
+        "parts": [],
         "word": "去年",
         "wordKana": "きょねん",
         "wordEnglish": "last year",
@@ -535,6 +688,7 @@
         "romaji": "ima / kon",
         "meaning": "now",
         "origin": "A lid closing over something: what is held right here — now. The parts have worn too smooth to read; learn it as a shape.",
+        "parts": [],
         "quiz": true,
         "word": "今",
         "wordKana": "いま",
@@ -546,6 +700,13 @@
         "romaji": "nani / nan",
         "meaning": "what, how many",
         "origin": "亻 a person + 可, which gives the sound か. It first drew someone with a load on their shoulder; once it was borrowed for 'what', 艹 was added to make 荷, load, for the old meaning.",
+        "parts": [
+            "亻",
+            {
+                "char": "可",
+                "sound": "か"
+            }
+        ],
         "word": "何人",
         "wordKana": "なんにん",
         "wordEnglish": "how many people",
@@ -556,6 +717,12 @@
         "romaji": "saki / sen",
         "meaning": "ahead, previous",
         "origin": "A foot (the top, from 止) placed in front of a person (儿): going ahead — first, earlier.",
+        "parts": [
+            {
+                "char": "儿",
+                "as": "a person"
+            }
+        ],
         "word": "先生",
         "wordKana": "せんせい",
         "wordEnglish": "teacher",
@@ -566,6 +733,9 @@
         "romaji": "ki / ke",
         "meaning": "spirit, air",
         "origin": "气, rising vapour, over what used to be 米 rice (old form 氣): steam from cooking rice — breath, air, spirit. The Japanese form swaps the rice for a simple ×.",
+        "parts": [
+            "气"
+        ],
         "word": "天気",
         "wordKana": "てんき",
         "wordEnglish": "weather",
@@ -576,6 +746,10 @@
         "romaji": "gaku / mana",
         "meaning": "study, learning",
         "origin": "Old form 學: two hands passing on knowledge (爻) to a child (子) under a roof. The Japanese form squeezes the top into three dots and a lid.",
+        "parts": [
+            "冖",
+            "子"
+        ],
         "word": "学校",
         "wordKana": "がっこう",
         "wordEnglish": "school",
@@ -586,6 +760,10 @@
         "romaji": "ie / uchi / ka",
         "meaning": "house, home",
         "origin": "宀 a roof + 豕 a pig: pigs kept under the same roof as the family — a home.",
+        "parts": [
+            "宀",
+            "豕"
+        ],
         "quiz": true,
         "word": "家",
         "wordKana": "いえ",
@@ -597,6 +775,10 @@
         "romaji": "dai",
         "meaning": "stand, counter for machines",
         "origin": "Stands in for the older 臺, a raised platform. Its own parts, 厶 and 口, came from a different word, so read the whole as a stand or base.",
+        "parts": [
+            "厶",
+            "口"
+        ],
         "word": "何台",
         "wordKana": "なんだい",
         "wordEnglish": "how many machines",
@@ -607,6 +789,10 @@
         "romaji": "ani / nii / kei",
         "meaning": "older brother",
         "origin": "口 over 儿 legs: a person who is all mouth — by the traditional reading, the one who speaks for the family: the older brother.",
+        "parts": [
+            "口",
+            "儿"
+        ],
         "quiz": true,
         "word": "兄",
         "wordKana": "あに",
@@ -618,6 +804,13 @@
         "romaji": "ane / nee / shi",
         "meaning": "older sister",
         "origin": "女 woman + a right side that looks like 市, market, but only gives the sound し: the older sister.",
+        "parts": [
+            "女",
+            {
+                "char": "市",
+                "sound": "し"
+            }
+        ],
         "quiz": true,
         "word": "姉",
         "wordKana": "あね",
@@ -629,6 +822,7 @@
         "romaji": "otouto / dai / tei",
         "meaning": "younger brother",
         "origin": "A cord wound around a stake, turn after turn — order, sequence. The one who comes next: the younger brother.",
+        "parts": [],
         "quiz": true,
         "word": "弟",
         "wordKana": "おとうと",
@@ -640,6 +834,14 @@
         "romaji": "imouto / mai",
         "meaning": "younger sister",
         "origin": "女 woman + 未 not yet, which gives the sound まい: a sister not yet grown — the younger one.",
+        "parts": [
+            "女",
+            {
+                "char": "未",
+                "sound": "まい",
+                "as": "not yet"
+            }
+        ],
         "quiz": true,
         "word": "妹",
         "wordKana": "いもうと",
@@ -651,6 +853,10 @@
         "romaji": "mi / ken",
         "meaning": "see, look",
         "origin": "目 an eye on 儿 legs: a person who is all eye — seeing.",
+        "parts": [
+            "目",
+            "儿"
+        ],
         "word": "見ます",
         "wordKana": "みます",
         "wordEnglish": "to see / to watch",
@@ -661,6 +867,9 @@
         "romaji": "suku / suko / shou",
         "meaning": "few, a little",
         "origin": "小 small with a slash taking a bit more away: smaller still — few, a little.",
+        "parts": [
+            "小"
+        ],
         "word": "少ない",
         "wordKana": "すくない",
         "wordEnglish": "few / not much",
@@ -671,6 +880,12 @@
         "romaji": "oo / ta",
         "meaning": "many, much",
         "origin": "Two 夕 stacked — originally two pieces of meat piled up: more than one, many.",
+        "parts": [
+            {
+                "char": "夕",
+                "as": "a piece of meat — two stacked"
+            }
+        ],
         "word": "多い",
         "wordKana": "おおい",
         "wordEnglish": "many / much",
@@ -681,6 +896,7 @@
         "romaji": "ama / kan",
         "meaning": "sweet",
         "origin": "A mouth with something held inside it, savoured: sweet.",
+        "parts": [],
         "word": "甘い",
         "wordKana": "あまい",
         "wordEnglish": "sweet"
@@ -690,6 +906,7 @@
         "romaji": "kara / tsura / shin",
         "meaning": "spicy, bitter",
         "origin": "A drawing of a needle once used to tattoo criminals: sharp pain. Spicy is the same sting on the tongue, and 辛い read つらい is hardship.",
+        "parts": [],
         "word": "辛い",
         "wordKana": "からい",
         "wordEnglish": "spicy",
@@ -700,6 +917,7 @@
         "romaji": "omo / juu",
         "meaning": "heavy",
         "origin": "A person straining under a tied sack (the 東-like middle): heavy. 重 plus 力 strength makes 動, to move.",
+        "parts": [],
         "word": "重い",
         "wordKana": "おもい",
         "wordEnglish": "heavy",
@@ -710,6 +928,13 @@
         "romaji": "karu / kei",
         "meaning": "light (in weight)",
         "origin": "車 a cart + 圣 (from 巠), which gives the sound けい: a light cart — light in weight. The old form is 輕.",
+        "parts": [
+            "車",
+            {
+                "char": "圣",
+                "sound": "けい"
+            }
+        ],
         "word": "軽い",
         "wordKana": "かるい",
         "wordEnglish": "light (in weight)",
@@ -720,6 +945,14 @@
         "romaji": "too / en",
         "meaning": "far, distant",
         "origin": "辶 the road + 袁 a long trailing robe, which gives the sound えん: a long way down the road — far.",
+        "parts": [
+            "辶",
+            {
+                "char": "袁",
+                "sound": "えん",
+                "as": "a long robe"
+            }
+        ],
         "word": "遠い",
         "wordKana": "とおい",
         "wordEnglish": "far",
@@ -730,6 +963,10 @@
         "romaji": "haya / sou",
         "meaning": "early",
         "origin": "日 the sun over 十 — traditionally read as the sun just breaking over the horizon: early morning, early.",
+        "parts": [
+            "日",
+            "十"
+        ],
         "word": "早い",
         "wordKana": "はやい",
         "wordEnglish": "early",
@@ -740,6 +977,14 @@
         "romaji": "haya / soku",
         "meaning": "fast, quick",
         "origin": "辶 the road + 束 a bundle, which gives the sound そく: moving along the road quickly — fast.",
+        "parts": [
+            "辶",
+            {
+                "char": "束",
+                "sound": "そく",
+                "as": "a bundle"
+            }
+        ],
         "word": "速い",
         "wordKana": "はやい",
         "wordEnglish": "fast",
@@ -750,6 +995,11 @@
         "romaji": "oso / chi",
         "meaning": "late, slow",
         "origin": "辶 the road + an old character for a rhinoceros (犀, still visible in the old form 遲) for the sound; the Japanese form trims it to 尸 over 羊. A rhino lumbering down the road: late, slow.",
+        "parts": [
+            "辶",
+            "尸",
+            "羊"
+        ],
         "word": "遅い",
         "wordKana": "おそい",
         "wordEnglish": "late / slow",
@@ -760,6 +1010,13 @@
         "romaji": "kan",
         "meaning": "simple, brief",
         "origin": "⺮ bamboo + 間, which gives the sound かん: letters were written on strips of bamboo — a short note, so brief, simple.",
+        "parts": [
+            "⺮",
+            {
+                "char": "間",
+                "sound": "かん"
+            }
+        ],
         "word": "簡単",
         "wordKana": "かんたん",
         "wordEnglish": "simple / easy",
@@ -770,6 +1027,7 @@
         "romaji": "tan",
         "meaning": "single, simple",
         "origin": "Simplified from 單, a forked club used in hunting — one tool, a single thing. The Japanese form turns its two loops into three dots.",
+        "parts": [],
         "word": "簡単",
         "wordKana": "かんたん",
         "wordEnglish": "simple / easy",
@@ -780,6 +1038,17 @@
         "romaji": "haru / shun",
         "meaning": "spring",
         "origin": "Originally 艸 plants and 屯, a shoot pushing up through the soil, over 日 the sun — the season things sprout. The top has worn into 三 over 人.",
+        "parts": [
+            {
+                "char": "三",
+                "as": "plants, worn smooth"
+            },
+            {
+                "char": "人",
+                "as": "a shoot, worn smooth"
+            },
+            "日"
+        ],
         "quiz": true,
         "word": "春",
         "wordKana": "はる",
@@ -791,6 +1060,13 @@
         "romaji": "natsu / ka",
         "meaning": "summer",
         "origin": "A whole person drawn from head (the 自 part, from 頁) to foot (夂). Summer is a borrowed meaning — the drawing doesn't show it.",
+        "parts": [
+            {
+                "char": "自",
+                "as": "the head"
+            },
+            "夂"
+        ],
         "quiz": true,
         "word": "夏",
         "wordKana": "なつ",
@@ -802,6 +1078,10 @@
         "romaji": "aki / shuu",
         "meaning": "autumn",
         "origin": "禾 grain + 火 fire: the harvest season, when the stubble was burned off the fields.",
+        "parts": [
+            "禾",
+            "火"
+        ],
         "quiz": true,
         "word": "秋",
         "wordKana": "あき",
@@ -812,6 +1092,13 @@
         "romaji": "fuyu / tou",
         "meaning": "winter",
         "origin": "The top was a cord knotted at both ends — the end, as in 終; the two dots underneath are ice (冫). The end of the year, the icy one.",
+        "parts": [
+            {
+                "char": "夂",
+                "as": "a cord knotted at both ends"
+            },
+            "冫"
+        ],
         "quiz": true,
         "word": "冬",
         "wordKana": "ふゆ",
@@ -822,6 +1109,10 @@
         "romaji": "ki",
         "meaning": "season",
         "origin": "禾 grain over 子 a child: the young crop growing through its season — a season.",
+        "parts": [
+            "禾",
+            "子"
+        ],
         "word": "季節",
         "wordKana": "きせつ",
         "wordEnglish": "season",
@@ -832,6 +1123,13 @@
         "romaji": "setsu / fushi",
         "meaning": "period, joint",
         "origin": "⺮ bamboo + 即, which gives the sound せつ: the joint in a bamboo stalk. A stalk is divided by its joints the way a year is by its seasons.",
+        "parts": [
+            "⺮",
+            {
+                "char": "即",
+                "sound": "せつ"
+            }
+        ],
         "word": "季節",
         "wordKana": "きせつ",
         "wordEnglish": "season",
@@ -842,6 +1140,14 @@
         "romaji": "minato / kou",
         "meaning": "harbour, port",
         "origin": "氵 water + 巷 an alley between houses, which gives the sound こう: a street of water, where the boats come in — a harbour.",
+        "parts": [
+            "氵",
+            {
+                "char": "巷",
+                "sound": "こう",
+                "as": "an alley"
+            }
+        ],
         "word": "空港",
         "wordKana": "くうこう",
         "wordEnglish": "airport",
@@ -852,6 +1158,14 @@
         "romaji": "umi / kai",
         "meaning": "sea",
         "origin": "氵 water + 毎 every, which gives the sound (かい): the water that is everywhere — the sea.",
+        "parts": [
+            "氵",
+            {
+                "char": "毎",
+                "sound": "かい",
+                "as": "every"
+            }
+        ],
         "quiz": true,
         "word": "海",
         "wordKana": "うみ",
@@ -863,6 +1177,13 @@
         "romaji": "beni / kou",
         "meaning": "crimson",
         "origin": "糸 thread + 工, which gives the sound こう: dyed thread — crimson, the red of dyed silk.",
+        "parts": [
+            "糸",
+            {
+                "char": "工",
+                "sound": "こう"
+            }
+        ],
         "word": "紅葉",
         "wordKana": "もみじ",
         "wordEnglish": "maple / red autumn leaves",
@@ -873,6 +1194,11 @@
         "romaji": "ha / you",
         "meaning": "leaf",
         "origin": "艹 plants over 世 on 木 a tree — the 世 was the leaves on the branches: leaves.",
+        "parts": [
+            "艹",
+            "世",
+            "木"
+        ],
         "word": "紅葉",
         "wordKana": "もみじ",
         "wordEnglish": "maple / red autumn leaves",
@@ -883,6 +1209,7 @@
         "romaji": "su / ju",
         "meaning": "long life",
         "origin": "Simplified from 壽, which put 老 old age over a long winding furrow: a long life. The Japanese form keeps only an outline of it.",
+        "parts": [],
         "word": "寿司",
         "wordKana": "すし",
         "wordEnglish": "sushi",
@@ -893,6 +1220,12 @@
         "romaji": "shi",
         "meaning": "administer",
         "origin": "A hand (the hooked outer stroke) over 口 a mouth: someone giving orders — in charge, administering.",
+        "parts": [
+            {
+                "char": "口",
+                "as": "a mouth giving orders"
+            }
+        ],
         "word": "寿司",
         "wordKana": "すし",
         "wordEnglish": "sushi",
@@ -903,6 +1236,10 @@
         "romaji": "ten / ama",
         "meaning": "heaven, sky",
         "origin": "大, a person with arms spread, with a line above the head: what is above a person — the sky, heaven.",
+        "parts": [
+            "一",
+            "大"
+        ],
         "word": "天気",
         "wordKana": "てんき",
         "wordEnglish": "weather",
@@ -913,6 +1250,13 @@
         "romaji": "ya / shou",
         "meaning": "grill, bake",
         "origin": "火 fire + 尭 (from 堯, earth heaped high), which gives the sound: a fire piled high — burning, grilling. The old form is 燒.",
+        "parts": [
+            "火",
+            {
+                "char": "尭",
+                "sound": "しょう"
+            }
+        ],
         "word": "すき焼き",
         "wordKana": "すきやき",
         "wordEnglish": "sukiyaki",
@@ -923,6 +1267,10 @@
         "romaji": "sa / shi",
         "meaning": "pierce, stab",
         "origin": "朿 a thorn + 刂 a blade: something sharp that goes in — to pierce, to stab.",
+        "parts": [
+            "朿",
+            "刂"
+        ],
         "word": "刺身",
         "wordKana": "さしみ",
         "wordEnglish": "sashimi",
@@ -933,6 +1281,7 @@
         "romaji": "mi / shin",
         "meaning": "body, flesh",
         "origin": "A drawing of a person with a swollen belly — pregnant, the body itself. Flesh, and oneself.",
+        "parts": [],
         "word": "刺身",
         "wordKana": "さしみ",
         "wordEnglish": "sashimi",
@@ -943,6 +1292,14 @@
         "romaji": "matsu / sai",
         "meaning": "festival",
         "origin": "月 (here 肉, meat) + 又 a hand + 示 an altar: a hand placing meat on the altar. A festival began as an offering to the gods.",
+        "parts": [
+            {
+                "char": "月",
+                "as": "meat"
+            },
+            "又",
+            "示"
+        ],
         "word": "祭り",
         "wordKana": "まつり",
         "wordEnglish": "festival",
@@ -953,6 +1310,14 @@
         "romaji": "shi / tame",
         "meaning": "test, try",
         "origin": "言 words + 式 a set form, which gives the sound し: putting set questions to someone — to test, to try.",
+        "parts": [
+            "言",
+            {
+                "char": "式",
+                "sound": "し",
+                "as": "a set form"
+            }
+        ],
         "word": "試験",
         "wordKana": "しけん",
         "wordEnglish": "exam",
@@ -963,6 +1328,9 @@
         "romaji": "ken",
         "meaning": "test, verify",
         "origin": "馬 a horse + a right side that gives the sound けん: originally examining a horse — to test, to check. The old form is 驗.",
+        "parts": [
+            "馬"
+        ],
         "word": "試験",
         "wordKana": "しけん",
         "wordEnglish": "exam",
@@ -973,6 +1341,10 @@
         "romaji": "yuki / setsu",
         "meaning": "snow",
         "origin": "雨 weather over a hand holding a broom (from 彗, cut down to ヨ): what falls and has to be swept away — snow.",
+        "parts": [
+            "雨",
+            "ヨ"
+        ],
         "quiz": true,
         "word": "雪",
         "wordKana": "ゆき",
@@ -984,6 +1356,11 @@
         "romaji": "kumo / don",
         "meaning": "cloudy",
         "origin": "日 the sun over 雲 a cloud: the sun hidden behind cloud — cloudy.",
+        "parts": [
+            "日",
+            "雨",
+            "云"
+        ],
         "word": "曇り",
         "wordKana": "くもり",
         "wordEnglish": "cloudy weather",
@@ -994,6 +1371,13 @@
         "romaji": "atata / dan",
         "meaning": "warm",
         "origin": "日 sun + 爰, which gives the sound だん: the sun's warmth — warm air, warm weather.",
+        "parts": [
+            "日",
+            {
+                "char": "爰",
+                "sound": "だん"
+            }
+        ],
         "word": "暖かい",
         "wordKana": "あたたかい",
         "wordEnglish": "warm",
@@ -1004,6 +1388,14 @@
         "romaji": "suzu / ryou",
         "meaning": "cool, refreshing",
         "origin": "氵 water + 京 a capital, which gives the sound りょう: cool water — cool, refreshing.",
+        "parts": [
+            "氵",
+            {
+                "char": "京",
+                "sound": "りょう",
+                "as": "a capital"
+            }
+        ],
         "word": "涼しい",
         "wordKana": "すずしい",
         "wordEnglish": "pleasantly cool",

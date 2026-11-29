@@ -58,18 +58,22 @@ globalThis.App = { onAnswer() {} };
 
 const SOURCES = ["js/romaji.js", "js/store.js", "js/audio.js", "js/furigana.js",
                  "js/words.js", "js/adjective-forms.js", "js/adj-game.js",
-                 "js/kana-game.js", "js/browse.js", "js/cheat.js", "js/revise.js"];
+                 "js/kana-game.js", "js/browse.js", "js/cheat.js", "js/revise.js",
+                 "js/parts.js", "js/kanji-quiz.js"];
 const bundle = SOURCES.map(read).join("\n;\n");
 const exported = new Function(
-    bundle + "\n;return { Romaji, Store, Speech, Furigana, WordMode, AdjForms, AdjGame, KanaGame, BrowseMode, CheatMode, ReviseMode };"
+    bundle + "\n;return { Romaji, Store, Speech, Furigana, WordMode, AdjForms, AdjGame, KanaGame, BrowseMode, CheatMode, ReviseMode, Parts, KanjiQuiz };"
 )();
-const { Romaji, Store, Speech, WordMode, AdjForms, AdjGame, KanaGame, BrowseMode, CheatMode, ReviseMode } = exported;
+const { Romaji, Store, Speech, WordMode, AdjForms, AdjGame, KanaGame, BrowseMode, CheatMode, ReviseMode,
+        Parts, KanjiQuiz } = exported;
 
 const kanaData = JSON.parse(read("data/kana.json"));
 const words = JSON.parse(read("data/words.json"));
 const sheets = JSON.parse(read("data/sheets.json"));
 const kanji = JSON.parse(read("data/kanji.json"));
 const revision = JSON.parse(read("data/revision.json"));
+const radicals = JSON.parse(read("data/radicals.json"));
+const strokeData = JSON.parse(read("data/strokes.json"));
 
 localStorage.clear();
 Romaji.init(kanaData.kana);
@@ -475,6 +479,61 @@ if (revRight !== 6 || revWrong !== 6) {
 }
 ok(`12 revision questions played, ${revRight} right / ${revWrong} wrong, ` +
    `${revKanji} written in kanji`);
+
+// ── Kanji course ────────────────────────────────────────────────────────────
+
+console.log("kanji course — radicals first, then kanji, with review");
+Parts.init(kanji, radicals, strokeData);
+KanjiQuiz.init();
+KanjiQuiz.onShow();
+
+const course = Parts.order().map(x => x.char);
+const kq = id => doc.getElementById(id);
+const introduced = [];
+let kqAsked = 0, kqReading = 0, kqRight = 0, kqRounds = 0;
+for (let r = 0; r < 45 && !kq("kq-card").hidden; r++) {
+    for (let step = 0; step < 40 && kq("kq-end").hidden; step++) {
+        if (kq("kq-progress").textContent === "New") {
+            introduced.push(kq("kq-prompt").textContent);
+            if (kq("kq-reveal").hidden) fail(`intro of ${kq("kq-prompt").textContent} shows no explanation`);
+            if (!kq("kq-logic").textContent) fail(`intro of ${kq("kq-prompt").textContent} has no logic/origin`);
+        } else {
+            const opts = [...kq("kq-options").children];
+            const texts = opts.map(b => b.textContent);
+            if (opts.length !== 4) fail(`kanji question "${kq("kq-prompt").textContent}": ${opts.length} options`);
+            if (new Set(texts).size !== texts.length) fail(`duplicate kanji options ${texts}`);
+            if (kq("kq-question").textContent === "How is it read?") kqReading++;
+            fire(opts[kqAsked % 4], "click");
+            const marked = opts.filter(b => b.classList.contains("correct"));
+            if (marked.length !== 1) fail(`kanji question: ${marked.length} options marked correct`);
+            if (opts[kqAsked % 4].classList.contains("correct")) kqRight++;
+            kqAsked++;
+            flush();
+        }
+        fire(kq("kq-next"), "click");
+    }
+    if (kq("kq-end").hidden) { fail(`round ${r} never ended`); break; }
+    kqRounds++;
+    fire(kq("kq-again"), "click");
+}
+const prefix = course.slice(0, introduced.length);
+if (introduced.join("") !== prefix.join("")) {
+    fail(`new items out of course order:\n      got  ${introduced.join("")}\n      want ${prefix.join("")}`);
+}
+const firstKanji = course.findIndex(c => Parts.get(c).kind === "kanji");
+if (firstKanji !== radicals.length) fail(`first kanji at ${firstKanji}, expected after all ${radicals.length} radicals`);
+for (const c of course) {
+    for (const p of Parts.of(c)) {
+        if (course.indexOf(p.char) > course.indexOf(c)) fail(`${c} comes before its part ${p.char}`);
+    }
+}
+if (!kqReading) fail("no reading questions came up for kanji");
+const kqState = Store.stateOf("kanji");
+if (Object.keys(kqState).length !== introduced.length) {
+    fail(`${introduced.length} introduced but ${Object.keys(kqState).length} graded`);
+}
+ok(`${kqRounds} rounds, ${introduced.length} of ${course.length} introduced in order, ` +
+   `${kqAsked} asked (${kqReading} readings, ${kqRight} right) · ${kq("kq-course").textContent}`);
 
 // ── SRS actually adapts ─────────────────────────────────────────────────────
 

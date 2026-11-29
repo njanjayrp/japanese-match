@@ -141,6 +141,38 @@
     </p>
 </section>
 
+<!-- ── Kanji: radicals first, then kanji built from them ────────────────── -->
+<section id="kanji-view" class="view">
+    <div class="card" id="kq-card">
+        <div class="progress-row">
+            <span id="kq-progress"></span>
+            <span id="kq-label"></span>
+        </div>
+
+        <div class="prompt kq-prompt" id="kq-prompt"></div>
+
+        <div class="question" id="kq-question"></div>
+        <div class="options" id="kq-options"></div>
+
+        <div class="reveal" id="kq-reveal" hidden>
+            <div class="reveal-english" id="kq-meaning"></div>
+            <div class="kq-word" id="kq-word"></div>
+            <div class="parts-row center" id="kq-parts"></div>
+            <div class="kq-logic" id="kq-logic"></div>
+            <div class="kq-spot" id="kq-spot"></div>
+            <button class="primary" id="kq-next">Next</button>
+        </div>
+    </div>
+
+    <div class="round-end" id="kq-end" hidden>
+        <div class="round-score" id="kq-score"></div>
+        <div class="kq-course" id="kq-course"></div>
+        <button class="primary" id="kq-again">Next round</button>
+    </div>
+
+    <p class="empty-note" id="kq-empty" hidden>No kanji yet.</p>
+</section>
+
 <!-- ── Stroke order ─────────────────────────────────────────────────────── -->
 <section id="write-view" class="view">
     <div class="controls">
@@ -167,6 +199,7 @@
             <div class="write-char" id="write-char"></div>
             <div class="write-romaji" id="write-romaji"></div>
             <div class="write-count" id="write-count"></div>
+            <div class="parts-row" id="write-parts" hidden></div>
             <div class="write-origin" id="write-origin" hidden></div>
             <div class="write-note" id="write-note" hidden></div>
             <div class="write-actions">
@@ -240,6 +273,8 @@
 <script src="js/adjective-forms.js?v=1"></script>
 <script src="js/adj-game.js?v=1"></script>
 <script src="js/kana-game.js?v=1"></script>
+<script src="js/parts.js?v=1"></script>
+<script src="js/kanji-quiz.js?v=1"></script>
 <script src="js/strokes.js?v=1"></script>
 <script src="js/browse.js?v=1"></script>
 <script src="js/cheat.js?v=1"></script>
