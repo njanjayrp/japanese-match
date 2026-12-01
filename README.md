@@ -22,14 +22,15 @@ the two hand-edited data files are network-first, so a reload picks up changes
 without touching `CACHE_NAME` — bump it in [`sw.js`](sw.js) only when
 `kana.json`, `strokes.json` or the icons change, since those are cache-first.
 
-## The three sections
+## The four sections
 
 The tab bar has two rows: the section, then the modes inside it.
 
 ```
 Words     Practice · Adj · Browse
-Writing   Practice · Learning
+Writing   Practice · Kanji · Learning
 Grammar   Cheat · Revise
+Reading   Texts
 ```
 
 Each section remembers which mode you were last in, so coming back to Writing
@@ -89,6 +90,12 @@ in the deck use it.
 **Words → Browse** — the whole library in one list. Mostly a proofreading tool: after
 adding words, check here that the furigana lines up and the derived romaji looks
 right. Tapping a row speaks it.
+
+**Reading → Texts** — the class handouts, read whole. Furigana sits where the
+handout puts it and the spaces between phrases are kept. Tap a line to hear it
+and see its romaji and translation; the toggles show furigana, romaji and
+English for the whole text. Under the text is the handout's fill-in dialogue:
+each blank is asked in turn with four options and fills in once answered.
 
 **Grammar → Revise** — the quiz the cheat sheets don't give you. An English meaning comes
 up with four Japanese sentences, one right and three carrying the exact mistakes
@@ -328,6 +335,28 @@ is a picture of) and `spot` (where it sits, what it signals, examples). A
 radical KanjiVG has no file for borrows its strokes from a kanji instead:
 `"strokesFrom": "簡", "strokeCount": 6` for ⺮. Rerun `gen_strokes.py` after
 adding radicals, too.
+
+## Adding a reading text
+
+Add an entry to [`data/readings.json`](data/readings.json). Every line is a
+list of segments — a plain string, or `[text, reading]` where the handout
+prints furigana — plus hand-written `romaji` and `en`:
+
+```json
+{ "segs": [["奈良", "なら"], "の ", ["吉野山", "よしのやま"], "へ ", ["行", "い"], "きませんか。"],
+  "romaji": "nara no yoshinoyama e ikimasen ka.",
+  "en": "Won't you come to Mount Yoshino in Nara?" }
+```
+
+The furigana is spelt out rather than aligned automatically, because aligning a
+whole sentence can put a reading over the wrong kanji without failing. A text
+has a `heading`, its `lines`, optional `info` rows (label and value, like the
+details at the bottom of a notice), and an optional `exercise`: `intro` lines,
+dialogue `lines` with a `who`, and `blanks`. A dialogue line marks a gap with
+`{ "blank": 1 }` and `{1}` in its romaji; the example the handout fills in is
+`{ "example": [...] }` and `{ex}`. Each blank has an `answer` and exactly three
+`wrong` options, all as segments. `check.js` verifies every reading is kana,
+every romaji spells its line out, and every blank is asked exactly once.
 
 ## Tests
 

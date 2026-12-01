@@ -263,6 +263,20 @@
     <p class="empty-note" id="rev-empty" hidden></p>
 </section>
 
+<!-- ── Reading: class texts ─────────────────────────────────────────────── -->
+<section id="read-view" class="view">
+    <div class="controls">
+        <select id="read-text" aria-label="Text"></select>
+        <button class="ghost" id="read-furigana" title="Show or hide furigana">furigana</button>
+        <button class="ghost" id="read-romaji" title="Show or hide romaji">romaji</button>
+        <button class="ghost" id="read-english" title="Show or hide the translation">English</button>
+    </div>
+    <div id="read-body"></div>
+    <p class="empty-note" id="read-empty" hidden>
+        No texts yet. Add some to <code>data/readings.json</code> and reload.
+    </p>
+</section>
+
 </main>
 
 <script src="js/romaji.js?v=1"></script>
@@ -279,6 +293,7 @@
 <script src="js/browse.js?v=1"></script>
 <script src="js/cheat.js?v=1"></script>
 <script src="js/revise.js?v=1"></script>
+<script src="js/reading.js?v=1"></script>
 <script src="js/app.js?v=1"></script>
 </body>
 </html>

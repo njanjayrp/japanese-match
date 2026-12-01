@@ -12,7 +12,7 @@
 // a stale copy of it doesn't look like a cache problem, it looks like the kanji
 // were never added. It goes on the network-first list with the rest.
 
-const CACHE_NAME = 'japanese-match-v44';
+const CACHE_NAME = 'japanese-match-v45';
 
 const ASSETS = [
     './',
@@ -33,6 +33,7 @@ const ASSETS = [
     './js/browse.js',
     './js/cheat.js',
     './js/revise.js',
+    './js/reading.js',
     './js/app.js',
     './data/kana.json',
     './data/words.json',
@@ -41,6 +42,7 @@ const ASSETS = [
     './data/kanji.json',
     './data/revision.json',
     './data/radicals.json',
+    './data/readings.json',
     './icons/icon-192.png',
     './icons/icon-512.png',
 ];
@@ -79,7 +81,8 @@ self.addEventListener('fetch', e => {
                    path.endsWith('/data/sheets.json') ||
                    path.endsWith('/data/kanji.json') ||
                    path.endsWith('/data/revision.json') ||
-                   path.endsWith('/data/radicals.json');
+                   path.endsWith('/data/radicals.json') ||
+                   path.endsWith('/data/readings.json');
 
     if (isLive) {
         e.respondWith(

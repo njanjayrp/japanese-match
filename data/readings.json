@@ -1,0 +1,700 @@
+[
+    {
+        "id": "hanami",
+        "title": "Ohanami — cherry-blossom viewing",
+        "heading": {
+            "segs": [
+                "お",
+                [
+                    "花見",
+                    "はなみ"
+                ],
+                "を しましょう"
+            ],
+            "romaji": "ohanami wo shimashou",
+            "en": "Let's go cherry-blossom viewing"
+        },
+        "lines": [
+            {
+                "segs": [
+                    [
+                        "奈良",
+                        "なら"
+                    ],
+                    "の ",
+                    [
+                        "吉野山",
+                        "よしのやま"
+                    ],
+                    "へ ",
+                    [
+                        "行",
+                        "い"
+                    ],
+                    "きませんか。"
+                ],
+                "romaji": "nara no yoshinoyama e ikimasen ka.",
+                "en": "Won't you come to Mount Yoshino in Nara?"
+            },
+            {
+                "segs": [
+                    [
+                        "吉野山",
+                        "よしのやま"
+                    ],
+                    "で お",
+                    [
+                        "花見",
+                        "はなみ"
+                    ],
+                    "を します。"
+                ],
+                "romaji": "yoshinoyama de ohanami wo shimasu.",
+                "en": "We'll view the cherry blossoms on Mount Yoshino."
+            },
+            {
+                "segs": [
+                    [
+                        "電車",
+                        "でんしゃ"
+                    ],
+                    "と ロープウエーで ",
+                    [
+                        "行",
+                        "い"
+                    ],
+                    "きます。"
+                ],
+                "romaji": "densha to roopuuee de ikimasu.",
+                "en": "We'll go by train and cable car."
+            },
+            {
+                "segs": [
+                    [
+                        "吉野山",
+                        "よしのやま"
+                    ],
+                    "で ",
+                    [
+                        "昼",
+                        "ひる"
+                    ],
+                    "ごはんを ",
+                    [
+                        "食",
+                        "た"
+                    ],
+                    "べます。"
+                ],
+                "romaji": "yoshinoyama de hirugohan wo tabemasu.",
+                "en": "We'll eat lunch on Mount Yoshino."
+            },
+            {
+                "segs": [
+                    [
+                        "桜",
+                        "さくら"
+                    ],
+                    "の ",
+                    [
+                        "写真",
+                        "しゃしん"
+                    ],
+                    "を ",
+                    [
+                        "撮",
+                        "と"
+                    ],
+                    "りましょう。"
+                ],
+                "romaji": "sakura no shashin wo torimashou.",
+                "en": "Let's take photos of the cherry blossoms."
+            },
+            {
+                "segs": [
+                    [
+                        "皆",
+                        "みな"
+                    ],
+                    "さん、いっしょに ",
+                    [
+                        "行",
+                        "い"
+                    ],
+                    "きましょう。"
+                ],
+                "romaji": "minasan, issho ni ikimashou.",
+                "en": "Everyone, let's go together!"
+            }
+        ],
+        "info": [
+            {
+                "label": {
+                    "segs": [
+                        "いつ"
+                    ],
+                    "romaji": "itsu",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        [
+                            "4月18日",
+                            "しがつじゅうはちにち"
+                        ],
+                        "（",
+                        [
+                            "土曜日",
+                            "どようび"
+                        ],
+                        "）"
+                    ],
+                    "romaji": "shigatsu juuhachinichi (doyoubi)",
+                    "en": ""
+                },
+                "en": "When: Saturday 18 April"
+            },
+            {
+                "label": {
+                    "segs": [
+                        "どこで"
+                    ],
+                    "romaji": "doko de",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        "あべの",
+                        [
+                            "橋駅",
+                            "ばしえき"
+                        ],
+                        "で ",
+                        [
+                            "午前",
+                            "ごぜん"
+                        ],
+                        " ",
+                        [
+                            "7時30分",
+                            "しちじさんじゅっぷん"
+                        ],
+                        "に ",
+                        [
+                            "会",
+                            "あ"
+                        ],
+                        "います"
+                    ],
+                    "romaji": "abenobashi eki de gozen shichiji sanjuppun ni aimasu",
+                    "en": ""
+                },
+                "en": "Where: we meet at Abenobashi station at 7:30 in the morning"
+            },
+            {
+                "label": {
+                    "segs": [
+                        "いくら"
+                    ],
+                    "romaji": "ikura",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        [
+                            "2,550円",
+                            "にせんごひゃくごじゅうえん"
+                        ],
+                        "（",
+                        [
+                            "電車",
+                            "でんしゃ"
+                        ],
+                        "、ロープウエー）"
+                    ],
+                    "romaji": "nisen gohyaku gojuu en (densha, roopuuee)",
+                    "en": ""
+                },
+                "en": "How much: ¥2,550 (train and cable car)"
+            },
+            {
+                "label": {
+                    "segs": [
+                        [
+                            "持",
+                            "も"
+                        ],
+                        "ち",
+                        [
+                            "物",
+                            "もの"
+                        ]
+                    ],
+                    "romaji": "mochimono",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        "お",
+                        [
+                            "弁当",
+                            "べんとう"
+                        ],
+                        "、",
+                        [
+                            "飲",
+                            "の"
+                        ],
+                        "み",
+                        [
+                            "物",
+                            "もの"
+                        ]
+                    ],
+                    "romaji": "obentou, nomimono",
+                    "en": ""
+                },
+                "en": "Bring: a packed lunch and something to drink"
+            },
+            {
+                "label": {
+                    "segs": [
+                        [
+                            "申",
+                            "もう"
+                        ],
+                        "し",
+                        [
+                            "込",
+                            "こ"
+                        ],
+                        "み"
+                    ],
+                    "romaji": "moushikomi",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        [
+                            "田中",
+                            "たなか"
+                        ],
+                        "（Tel. 194-0873）"
+                    ],
+                    "romaji": "tanaka (Tel. 194-0873)",
+                    "en": ""
+                },
+                "en": "Sign up with: Tanaka (Tel. 194-0873)"
+            },
+            {
+                "label": {
+                    "segs": [
+                        "☂"
+                    ],
+                    "romaji": "☂",
+                    "en": ""
+                },
+                "value": {
+                    "segs": [
+                        [
+                            "行",
+                            "い"
+                        ],
+                        "きません"
+                    ],
+                    "romaji": "ikimasen",
+                    "en": ""
+                },
+                "en": "If it rains: we won't go"
+            }
+        ],
+        "exercise": {
+            "intro": [
+                {
+                    "segs": [
+                        "アンさんは 「お",
+                        [
+                            "花見",
+                            "はなみ"
+                        ],
+                        "を しましょう」を ",
+                        [
+                            "読",
+                            "よ"
+                        ],
+                        "みました。"
+                    ],
+                    "romaji": "an san wa \"ohanami wo shimashou\" wo yomimashita.",
+                    "en": "An read \"Let's go cherry-blossom viewing\"."
+                },
+                {
+                    "segs": [
+                        "メルさんに ",
+                        [
+                            "会",
+                            "あ"
+                        ],
+                        "いました。"
+                    ],
+                    "romaji": "meru san ni aimashita.",
+                    "en": "An met Mel."
+                }
+            ],
+            "lines": [
+                {
+                    "who": "アン",
+                    "segs": [
+                        [
+                            "4月18日",
+                            "しがつじゅうはちにち"
+                        ],
+                        "に ",
+                        {
+                            "example": [
+                                [
+                                    "吉野山",
+                                    "よしのやま"
+                                ]
+                            ]
+                        },
+                        " へ ",
+                        [
+                            "行",
+                            "い"
+                        ],
+                        "きませんか。"
+                    ],
+                    "romaji": "shigatsu juuhachinichi ni {ex} e ikimasen ka.",
+                    "en": "Won't you come to Mount Yoshino on 18 April?"
+                },
+                {
+                    "who": "メル",
+                    "segs": [
+                        [
+                            "何曜日",
+                            "なんようび"
+                        ],
+                        "ですか。"
+                    ],
+                    "romaji": "nan'youbi desu ka.",
+                    "en": "What day of the week is it?"
+                },
+                {
+                    "who": "アン",
+                    "segs": [
+                        {
+                            "blank": 1
+                        },
+                        " です。"
+                    ],
+                    "romaji": "{1} desu.",
+                    "en": "It's a Saturday."
+                },
+                {
+                    "who": "メル",
+                    "segs": [
+                        [
+                            "何",
+                            "なに"
+                        ],
+                        "を しますか。"
+                    ],
+                    "romaji": "nani wo shimasu ka.",
+                    "en": "What are we doing?"
+                },
+                {
+                    "who": "アン",
+                    "segs": [
+                        {
+                            "blank": 2
+                        },
+                        " を します。"
+                    ],
+                    "romaji": "{2} wo shimasu.",
+                    "en": "We're doing cherry-blossom viewing."
+                },
+                {
+                    "who": "メル",
+                    "segs": [
+                        "いいですね。",
+                        [
+                            "何時",
+                            "なんじ"
+                        ],
+                        "に ",
+                        [
+                            "行",
+                            "い"
+                        ],
+                        "きますか。"
+                    ],
+                    "romaji": "ii desu ne. nanji ni ikimasu ka.",
+                    "en": "Sounds good. What time are we going?"
+                },
+                {
+                    "who": "アン",
+                    "segs": [
+                        {
+                            "blank": 3
+                        },
+                        " に あべの",
+                        [
+                            "橋駅",
+                            "ばしえき"
+                        ],
+                        "で ",
+                        [
+                            "会",
+                            "あ"
+                        ],
+                        "いましょう。",
+                        [
+                            "電車",
+                            "でんしゃ"
+                        ],
+                        "と ロープウエーで ",
+                        [
+                            "行",
+                            "い"
+                        ],
+                        "きます。"
+                    ],
+                    "romaji": "{3} ni abenobashi eki de aimashou. densha to roopuuee de ikimasu.",
+                    "en": "Let's meet at Abenobashi station at 7:30 a.m. We'll go by train and cable car."
+                },
+                {
+                    "who": "メル",
+                    "segs": [
+                        "いくらですか。"
+                    ],
+                    "romaji": "ikura desu ka.",
+                    "en": "How much is it?"
+                },
+                {
+                    "who": "アン",
+                    "segs": [
+                        {
+                            "blank": 4
+                        },
+                        " です。お",
+                        [
+                            "弁当",
+                            "べんとう"
+                        ],
+                        "と ",
+                        {
+                            "blank": 5
+                        },
+                        " を ",
+                        [
+                            "持",
+                            "も"
+                        ],
+                        "って ",
+                        [
+                            "行",
+                            "い"
+                        ],
+                        "きます。"
+                    ],
+                    "romaji": "{4} desu. obentou to {5} wo motte ikimasu.",
+                    "en": "It's ¥2,550. We'll take a packed lunch and something to drink."
+                },
+                {
+                    "who": "メル",
+                    "segs": [
+                        "わかりました。じゃ、",
+                        [
+                            "18日",
+                            "じゅうはちにち"
+                        ],
+                        "に ",
+                        [
+                            "会",
+                            "あ"
+                        ],
+                        "いましょう。"
+                    ],
+                    "romaji": "wakarimashita. ja, juuhachinichi ni aimashou.",
+                    "en": "Got it. See you on the 18th, then."
+                }
+            ],
+            "blanks": [
+                {
+                    "n": 1,
+                    "answer": [
+                        [
+                            "土曜日",
+                            "どようび"
+                        ]
+                    ],
+                    "wrong": [
+                        [
+                            [
+                                "日曜日",
+                                "にちようび"
+                            ]
+                        ],
+                        [
+                            [
+                                "金曜日",
+                                "きんようび"
+                            ]
+                        ],
+                        [
+                            [
+                                "月曜日",
+                                "げつようび"
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "n": 2,
+                    "answer": [
+                        "お",
+                        [
+                            "花見",
+                            "はなみ"
+                        ]
+                    ],
+                    "wrong": [
+                        [
+                            [
+                                "散歩",
+                                "さんぽ"
+                            ]
+                        ],
+                        [
+                            [
+                                "買",
+                                "か"
+                            ],
+                            "い",
+                            [
+                                "物",
+                                "もの"
+                            ]
+                        ],
+                        [
+                            [
+                                "食事",
+                                "しょくじ"
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "n": 3,
+                    "answer": [
+                        [
+                            "午前",
+                            "ごぜん"
+                        ],
+                        " ",
+                        [
+                            "7時30分",
+                            "しちじさんじゅっぷん"
+                        ]
+                    ],
+                    "wrong": [
+                        [
+                            [
+                                "午後",
+                                "ごご"
+                            ],
+                            " ",
+                            [
+                                "7時30分",
+                                "しちじさんじゅっぷん"
+                            ]
+                        ],
+                        [
+                            [
+                                "午前",
+                                "ごぜん"
+                            ],
+                            " ",
+                            [
+                                "7時",
+                                "しちじ"
+                            ]
+                        ],
+                        [
+                            [
+                                "午前",
+                                "ごぜん"
+                            ],
+                            " ",
+                            [
+                                "8時30分",
+                                "はちじさんじゅっぷん"
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "n": 4,
+                    "answer": [
+                        [
+                            "2,550円",
+                            "にせんごひゃくごじゅうえん"
+                        ]
+                    ],
+                    "wrong": [
+                        [
+                            [
+                                "2,050円",
+                                "にせんごじゅうえん"
+                            ]
+                        ],
+                        [
+                            [
+                                "2,500円",
+                                "にせんごひゃくえん"
+                            ]
+                        ],
+                        [
+                            [
+                                "5,250円",
+                                "ごせんにひゃくごじゅうえん"
+                            ]
+                        ]
+                    ]
+                },
+                {
+                    "n": 5,
+                    "answer": [
+                        [
+                            "飲",
+                            "の"
+                        ],
+                        "み",
+                        [
+                            "物",
+                            "もの"
+                        ]
+                    ],
+                    "wrong": [
+                        [
+                            "カメラ"
+                        ],
+                        [
+                            [
+                                "本",
+                                "ほん"
+                            ]
+                        ],
+                        [
+                            "お",
+                            [
+                                "金",
+                                "かね"
+                            ]
+                        ]
+                    ]
+                }
+            ]
+        }
+    }
+]

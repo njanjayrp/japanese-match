@@ -12,6 +12,7 @@ const App = (() => {
         browse: () => BrowseMode,
         cheat:  () => CheatMode,
         revise: () => ReviseMode,
+        read:   () => ReadingMode,
     };
 
     // Two rows of navigation: the section, then the modes in it. The labels
@@ -33,12 +34,15 @@ const App = (() => {
             { id: "cheat",  label: "Cheat" },
             { id: "revise", label: "Revise" },
         ] },
+        { id: "reading", label: "Reading", modes: [
+            { id: "read", label: "Texts" },
+        ] },
     ];
 
     let mode = "words";
 
     async function boot() {
-        const [kanaData, words, strokeData, sheets, kanji, revision, radicals] = await Promise.all([
+        const [kanaData, words, strokeData, sheets, kanji, revision, radicals, readings] = await Promise.all([
             loadJSON("data/kana.json"),
             loadJSON("data/words.json").catch(() => []),
             loadJSON("data/strokes.json").catch(() => ({ strokes: {} })),
@@ -46,6 +50,7 @@ const App = (() => {
             loadJSON("data/kanji.json").catch(() => []),
             loadJSON("data/revision.json").catch(() => []),
             loadJSON("data/radicals.json").catch(() => []),
+            loadJSON("data/readings.json").catch(() => []),
         ]);
 
         Romaji.init(kanaData.kana);
@@ -60,6 +65,7 @@ const App = (() => {
         BrowseMode.init(words);
         CheatMode.init(sheets);
         ReviseMode.init(revision, sheets);
+        ReadingMode.init(readings);
 
         document.getElementById("groups").addEventListener("click", e => {
             const btn = e.target.closest(".group");

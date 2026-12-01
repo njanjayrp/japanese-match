@@ -21,6 +21,7 @@ const sheets = JSON.parse(read("data/sheets.json"));
 const kanji = JSON.parse(read("data/kanji.json"));
 const revision = JSON.parse(read("data/revision.json"));
 const radicals = JSON.parse(read("data/radicals.json"));
+const readings = JSON.parse(read("data/readings.json"));
 Romaji.init(kana.kana);
 
 /**
@@ -387,6 +388,96 @@ for (const x of order) {
 }
 console.log(`  ${radicals.length} radicals, ${kanji.filter(k => (k.parts || []).length).length} kanji ` +
             `broken into parts · ` + Object.entries(levels).map(([k, n]) => `${k}: ${n}`).join(", "));
+
+// ── 9c. Reading texts ───────────────────────────────────────────────────────
+console.log("reading");
+{
+    const ids = new Set();
+    let lines = 0, blanksSeen = 0;
+    // A segment is plain text, [text, reading] with furigana, a blank, or the
+    // worked example. The ruby has to sit on something that needs it, and its
+    // reading has to be kana, or the line is read aloud wrong.
+    const segsOk = (segs, where, answers) => {
+        if (!Array.isArray(segs) || !segs.length) { fail(`${where}: no segments`); return ""; }
+        let kana = "";
+        for (const s of segs) {
+            if (typeof s === "string") { kana += s; continue; }
+            if (Array.isArray(s)) {
+                const [t, r] = s;
+                if (s.length !== 2 || !t || !r) { fail(`${where}: ruby ${JSON.stringify(s)} is not [text, reading]`); continue; }
+                if (![...t].some(c => Romaji.isKanji(c) || /[0-9]/.test(c))) fail(`${where}: furigana over "${t}", which has no kanji`);
+                if (![...r].every(c => Romaji.isKana(c))) fail(`${where}: reading "${r}" of ${t} isn't pure kana`);
+                kana += r;
+                continue;
+            }
+            if (s.example) { kana += segsOk(s.example, where + " example", answers); continue; }
+            if (s.blank) {
+                if (!answers || !answers.has(s.blank)) { fail(`${where}: blank ${s.blank} has no question`); continue; }
+                kana += answers.get(s.blank);
+                blanksSeen++;
+                continue;
+            }
+            fail(`${where}: unknown segment ${JSON.stringify(s)}`);
+        }
+        return kana;
+    };
+    // The romaji is written by hand for the spacing; it must still spell the
+    // reading out, punctuation and spacing aside.
+    const said = (romaji, kana, where) => {
+        const r = romaji.toLowerCase().replace(/[^a-z0-9' ]/g, " ");
+        const want = Romaji.toRomaji(kana).toLowerCase().replace(/[^a-z0-9']/g, "");
+        if (!spellsOut(r, want)) fail(`${where}: romaji "${romaji}" doesn't spell "${kana}" (${want})`);
+    };
+    for (const t of readings) {
+        const w = t.id || "(no id)";
+        if (!t.id || ids.has(t.id)) fail(`reading ${w}: missing or duplicate id`);
+        ids.add(t.id);
+        if (!t.title) fail(`reading ${w}: no title`);
+        const answers = new Map();
+        const answerRomaji = new Map();
+        for (const b of t.exercise?.blanks || []) {
+            const where = `${w} blank ${b.n}`;
+            if (answers.has(b.n)) fail(`${where}: duplicate`);
+            const kana = segsOk(b.answer, where);
+            answers.set(b.n, kana);
+            answerRomaji.set(b.n, Romaji.toRomaji(kana));
+            if (!Array.isArray(b.wrong) || b.wrong.length !== 3) fail(`${where}: needs exactly 3 wrong options`);
+            const readingsSeen = new Set([kana]);
+            for (const x of b.wrong || []) {
+                const k = segsOk(x, where + " wrong");
+                if (readingsSeen.has(k)) fail(`${where}: two options read ${k}`);
+                readingsSeen.add(k);
+            }
+        }
+        const checkLine = (l, where) => {
+            if (!l.romaji) { fail(`${where}: no romaji`); return; }
+            const kana = segsOk(l.segs, where, answers);
+            const ex = l.segs.find(s => s && s.example);
+            const romaji = l.romaji
+                .replace("{ex}", ex ? Romaji.toRomaji(segsOk(ex.example, where)) : "{ex}")
+                .replace(/\{(\d+)\}/g, (_, n) => answerRomaji.get(Number(n)) ?? `{${n}}`);
+            said(romaji, kana, where);
+            lines++;
+        };
+        checkLine(t.heading, `${w} heading`);
+        t.lines.forEach((l, i) => { checkLine(l, `${w} line ${i + 1}`); if (!l.en) fail(`${w} line ${i + 1}: no en`); });
+        (t.info || []).forEach((row, i) => {
+            checkLine(row.label, `${w} info ${i + 1} label`);
+            checkLine(row.value, `${w} info ${i + 1}`);
+            if (!row.en) fail(`${w} info ${i + 1}: no en`);
+        });
+        const ex = t.exercise;
+        if (ex) {
+            const before = blanksSeen;
+            (ex.intro || []).forEach((l, i) => checkLine(l, `${w} intro ${i + 1}`));
+            ex.lines.forEach((l, i) => { checkLine(l, `${w} dialogue ${i + 1}`); if (!l.en) fail(`${w} dialogue ${i + 1}: no en`); });
+            if (blanksSeen - before !== answers.size) {
+                fail(`${w}: ${answers.size} blank questions but ${blanksSeen - before} blanks in the dialogue`);
+            }
+        }
+    }
+    console.log(`  ${readings.length} text(s), ${lines} lines, ${blanksSeen} blanks`);
+}
 
 // ── 10. Revision questions ──────────────────────────────────────────────────
 console.log("revision");

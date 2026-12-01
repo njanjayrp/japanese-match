@@ -835,3 +835,77 @@ rt {
     max-width: 34em;
 }
 .kq-course { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+
+/* ── Reading ─────────────────────────────────────────────────────────────── */
+
+.rd-text, .rd-dialogue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 14px 10px;
+}
+.rd-line, .rd-info-row {
+    display: flex;
+    gap: 10px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.rd-line:active, .rd-info-row:active { background: var(--bg); }
+.rd-said { flex: 1; min-width: 0; }
+.rd-jp { font-family: var(--jp); font-size: 19px; line-height: 2; }
+.rd-jp rt { font-size: 10px; color: var(--muted); }
+.rd-heading { justify-content: center; text-align: center; margin-bottom: 6px; }
+.rd-heading .rd-jp { font-size: 23px; font-weight: 600; }
+.rd-who {
+    font-family: var(--jp);
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 2.6em;
+    line-height: 38px;
+}
+.rd-intro .rd-jp { font-size: 16px; }
+.rd-intro { margin-bottom: 4px; }
+
+.rd-romaji, .rd-en { display: none; font-size: 13px; line-height: 1.4; }
+.rd-romaji { color: var(--accent); font-weight: 600; }
+.rd-en { color: var(--muted); }
+.with-romaji .rd-romaji, .rd-line.open .rd-romaji, .rd-info-row.open .rd-romaji { display: block; }
+.with-english .rd-en, .rd-line.open .rd-en, .rd-info-row.open .rd-en { display: block; }
+
+.rd-info { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 6px; }
+.rd-info-label { min-width: 5em; color: var(--muted); font-size: 16px; }
+
+.rd-section {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 18px 0 8px;
+}
+
+.blank {
+    display: inline-block;
+    min-width: 3.2em;
+    text-align: center;
+    border-bottom: 2px solid var(--border);
+    padding: 0 4px;
+    line-height: 1.6;
+}
+.blank.active { border-color: var(--accent); color: var(--accent); }
+.blank.example { border-color: var(--muted); color: var(--muted); }
+.blank.ok { border-color: var(--good); color: var(--good); }
+.blank.bad { border-color: var(--bad); color: var(--bad); }
+
+.rd-panel {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+}
+.rd-panel.done { text-align: center; }
+.rd-panel .options-jp .option { font-size: 19px; }
+.rd-panel .option rt { font-size: 10px; }
