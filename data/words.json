@@ -3948,5 +3948,13 @@
         "group": "Everyday things",
         "note": "on a notice: who to sign up with",
         "marked": true
+    },
+    {
+        "kanji": "持ち物",
+        "kana": "もちもの",
+        "english": "things to bring, belongings",
+        "group": "Everyday things",
+        "note": "on a notice: what to bring",
+        "marked": true
     }
 ]
