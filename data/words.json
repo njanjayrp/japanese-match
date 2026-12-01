@@ -3940,5 +3940,13 @@
         "group": "How much",
         "note": "goes right before the adjective: ラーメンがいちばんすきです",
         "marked": false
+    },
+    {
+        "kanji": "申し込み",
+        "kana": "もうしこみ",
+        "english": "sign-up, application",
+        "group": "Everyday things",
+        "note": "on a notice: who to sign up with",
+        "marked": true
     }
 ]
