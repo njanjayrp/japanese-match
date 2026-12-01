@@ -27,6 +27,7 @@ proto.addEventListener = function (type, fn) {
     (forEl[type] ||= []).push(fn);
 };
 proto.focus = function () {};
+proto.scrollIntoView = function () {};
 Object.defineProperty(proto, "hidden", {
     get() { return this.hasAttribute("hidden"); },
     set(v) { v ? this.setAttribute("hidden", "") : this.removeAttribute("hidden"); },

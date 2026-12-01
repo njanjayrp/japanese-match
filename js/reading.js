@@ -190,9 +190,17 @@ const ReadingMode = (() => {
             out.push(`<h3 class="rd-section">Exercise</h3>`);
             out.push(`<div class="rd-dialogue">`);
             for (const l of ex.intro || []) out.push(line(l, "rd-intro"));
-            for (const l of ex.lines) out.push(line(l));
+            // The question sits right under the line with its blank, so the
+            // gap and the options are on screen together. It used to be pinned
+            // to the bottom of the screen, where it covered the very line it
+            // was asking about and made the text scroll underneath it.
+            const b = nextBlank();
+            for (const l of ex.lines) {
+                out.push(line(l));
+                if (b && l.segs.some(s => s && s.blank === b.n)) out.push(panel(ex));
+            }
+            if (!b) out.push(panel(ex));
             out.push(`</div>`);
-            out.push(panel(ex));
         }
         body.innerHTML = out.join("");
     }
@@ -238,6 +246,8 @@ const ReadingMode = (() => {
             options = [];
             locked = false;
             render();
+            // Bring the next question into view only as far as needed.
+            el["read-body"].querySelector(".rd-panel")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }, o.ok ? 500 : 1300);
     }
 

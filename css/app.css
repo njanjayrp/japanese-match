@@ -901,10 +901,10 @@ rt {
 .blank.bad { border-color: var(--bad); color: var(--bad); }
 
 .rd-panel {
-    position: sticky;
-    bottom: 0;
+    margin: 4px 0 10px;
+    padding: 10px;
     background: var(--bg);
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    border-radius: 10px;
 }
 .rd-panel.done { text-align: center; }
 .rd-panel .options-jp .option { font-size: 19px; }
