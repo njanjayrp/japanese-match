@@ -539,14 +539,14 @@ ok(`${kqRounds} rounds, ${introduced.length} of ${course.length} introduced in o
 
 // ── Reading ─────────────────────────────────────────────────────────────────
 
-console.log("reading — a class text and its fill-in dialogue");
+console.log("reading — a class text");
 ReadingMode.init(readings);
 ReadingMode.onShow();
 {
     const body = doc.getElementById("read-body");
     const t = readings[0];
     const lines = body.querySelectorAll(".rd-line");
-    const expected = 1 + t.lines.length + (t.exercise.intro || []).length + t.exercise.lines.length;
+    const expected = 1 + t.lines.length;
     if (lines.length !== expected) fail(`expected ${expected} lines, got ${lines.length}`);
     if (!body.querySelector("ruby")) fail("no furigana rendered");
     fire(lines[1], "click");
@@ -556,27 +556,8 @@ ReadingMode.onShow();
     if (body.querySelector(".rd-text ruby")) fail("furigana still shown after toggling off");
     fire(doc.getElementById("read-furigana"), "click");
 
-    const blanks = t.exercise.blanks.length;
-    let filled = 0;
-    for (let i = 0; i < blanks + 2; i++) {
-        const opts = [...body.querySelectorAll("[data-option]")];
-        if (!opts.length) break;
-        if (opts.length !== 4) fail(`blank ${i + 1}: ${opts.length} options`);
-        fire(opts[i % 4], "click");
-        if (opts.filter(b => b.classList.contains("correct")).length !== 1) {
-            fail(`blank ${i + 1}: not exactly one option marked correct`);
-        }
-        flush();
-        filled++;
-    }
-    const done = body.querySelector(".rd-panel.done");
-    if (filled !== blanks || !done) fail(`filled ${filled} of ${blanks} blanks, done panel ${!!done}`);
-    if (body.querySelectorAll(".blank.ok, .blank.bad").length !== blanks) fail("answered blanks not filled in");
-    const lastLine = [...body.querySelectorAll(".rd-dialogue .rd-line")].find(l => l.textContent.includes("持"));
-    if (lastLine && /\(\d\)/.test(lastLine.querySelector(".rd-romaji").textContent)) {
-        fail("romaji still shows a blank after answering");
-    }
-    ok(`"${t.title}": ${lines.length} lines, ${blanks} blanks answered, score ${done?.querySelector(".round-score").textContent}`);
+    if (body.querySelectorAll(".rd-info-row").length !== (t.info || []).length) fail("info rows missing");
+    ok(`"${t.title}": ${lines.length} lines, ${(t.info || []).length} info rows`);
 }
 
 // ── SRS actually adapts ─────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-// Reading — class texts, read whole, with a comprehension exercise.
+// Reading — class texts, read whole.
 //
 // The other modes drill pieces; this one is the text as the class hands it
 // out. Readings are written into data/readings.json the way the handout prints
@@ -14,18 +14,12 @@
 //
 // Tap a line to hear it and see its translation. The toggles show furigana,
 // romaji and English for the whole text at once.
-//
-// The exercise is the handout's fill-in dialogue: each blank is asked in turn
-// with four options, and fills in once answered — in green if you got it, in
-// red with the right answer if not.
 
 const ReadingMode = (() => {
     let texts = [];
     let current = 0;
     let show = { furigana: true, romaji: false, english: false };
-    let picked = {};        // blank n → { label, ok }
-    let options = [];       // the active blank's options, shuffled once
-    let locked = false;
+    let open = new Set();       // keys of lines showing their translation
 
     const el = {};
 
@@ -51,7 +45,8 @@ const ReadingMode = (() => {
         sel.addEventListener("change", e => {
             current = Number(e.target.value) || 0;
             Store.setPref("readText", texts[current]?.id || "");
-            reset();
+            open = new Set();
+            render();
             window.scrollTo(0, 0);
         });
 
@@ -64,14 +59,13 @@ const ReadingMode = (() => {
             });
         }
 
-        // One listener for the body: lines and options are re-created on render.
+        // One listener for the body: lines are re-created on render.
         el["read-body"].addEventListener("click", e => {
-            const opt = e.target.closest("[data-option]");
-            if (opt) { answer(Number(opt.dataset.option)); return; }
-            if (e.target.closest("[data-retry]")) { reset(); return; }
             const line = e.target.closest("[data-kana]");
             if (line) {
-                line.classList.toggle("open");
+                const key = line.dataset.key;
+                if (open.has(key)) open.delete(key); else open.add(key);
+                line.classList.toggle("open", open.has(key));
                 Speech.say(line.dataset.kana);
             }
         });
@@ -81,76 +75,29 @@ const ReadingMode = (() => {
         return texts[current];
     }
 
-    function reset() {
-        picked = {};
-        options = [];
-        render();
-    }
-
     // ── Segments ────────────────────────────────────────────────────────────
 
     const esc = s => Furigana.esc(s);
 
-    function html(segs, fill = () => "") {
-        return segs.map(s => {
-            if (typeof s === "string") return esc(s);
-            if (Array.isArray(s)) {
-                return show.furigana ? `<ruby>${esc(s[0])}<rt>${esc(s[1])}</rt></ruby>` : esc(s[0]);
-            }
-            return fill(s);
-        }).join("");
+    function html(segs) {
+        return segs.map(s => typeof s === "string" ? esc(s)
+            : show.furigana ? `<ruby>${esc(s[0])}<rt>${esc(s[1])}</rt></ruby>` : esc(s[0])
+        ).join("");
     }
 
-    /** What is said: every reading joined, blanks filled once answered. */
+    /** What is said: every reading joined. */
     function kanaOf(segs) {
-        return segs.map(s => {
-            if (typeof s === "string") return s;
-            if (Array.isArray(s)) return s[1];
-            if (s.example) return kanaOf(s.example);
-            const p = picked[s.blank];
-            return p ? kanaOf(blank(s.blank).answer) : "";
-        }).join("");
-    }
-
-    function romajiOf(segs) {
-        return Romaji.toRomaji(kanaOf(segs));
-    }
-
-    function blank(n) {
-        return text().exercise.blanks.find(b => b.n === n);
-    }
-
-    const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
-
-    function fillBlank(s) {
-        if (s.example) return `<span class="blank example">${html(s.example)}</span>`;
-        const p = picked[s.blank];
-        if (!p) {
-            const active = s.blank === nextBlank()?.n ? " active" : "";
-            return `<span class="blank${active}">${CIRCLED[s.blank - 1] || s.blank}</span>`;
-        }
-        return `<span class="blank ${p.ok ? "ok" : "bad"}">${html(blank(s.blank).answer)}</span>`;
-    }
-
-    /** The line's romaji, with blanks shown as (1) or as their answer. */
-    function lineRomaji(line) {
-        return line.romaji
-            .replace("{ex}", () => {
-                const ex = line.segs.find(s => s && s.example);
-                return ex ? romajiOf(ex.example) : "";
-            })
-            .replace(/\{(\d+)\}/g, (_, n) =>
-                picked[n] ? romajiOf(blank(Number(n)).answer) : `(${n})`);
+        return segs.map(s => typeof s === "string" ? s : s[1]).join("");
     }
 
     // ── Render ──────────────────────────────────────────────────────────────
 
-    function line(l, cls = "") {
-        return `<div class="rd-line ${cls}" data-kana="${esc(kanaOf(l.segs))}">` +
-            (l.who ? `<span class="rd-who">${esc(l.who)}</span>` : "") +
+    function line(l, key, cls = "") {
+        return `<div class="rd-line ${cls}${open.has(key) ? " open" : ""}" data-key="${key}" ` +
+                `data-kana="${esc(kanaOf(l.segs))}">` +
             `<div class="rd-said">` +
-                `<div class="rd-jp">${html(l.segs, fillBlank)}</div>` +
-                `<div class="rd-romaji">${esc(lineRomaji(l))}</div>` +
+                `<div class="rd-jp">${html(l.segs)}</div>` +
+                `<div class="rd-romaji">${esc(l.romaji)}</div>` +
                 (l.en ? `<div class="rd-en">${esc(l.en)}</div>` : "") +
             `</div></div>`;
     }
@@ -170,11 +117,12 @@ const ReadingMode = (() => {
 
         const out = [];
         out.push(`<article class="rd-text">`);
-        out.push(line(t.heading, "rd-heading"));
-        for (const l of t.lines) out.push(line(l));
+        out.push(line(t.heading, "h", "rd-heading"));
+        t.lines.forEach((l, i) => out.push(line(l, "l" + i)));
         if (t.info?.length) {
-            out.push(`<div class="rd-info">` + t.info.map(row =>
-                `<div class="rd-info-row" data-kana="${esc(kanaOf(row.label.segs) + "、" + kanaOf(row.value.segs))}">` +
+            out.push(`<div class="rd-info">` + t.info.map((row, i) =>
+                `<div class="rd-info-row${open.has("i" + i) ? " open" : ""}" data-key="i${i}" ` +
+                        `data-kana="${esc(kanaOf(row.label.segs) + "、" + kanaOf(row.value.segs))}">` +
                     `<div class="rd-info-label rd-jp">${html(row.label.segs)}</div>` +
                     `<div class="rd-said">` +
                         `<div class="rd-jp">${html(row.value.segs)}</div>` +
@@ -185,70 +133,7 @@ const ReadingMode = (() => {
         }
         out.push(`</article>`);
 
-        const ex = t.exercise;
-        if (ex) {
-            out.push(`<h3 class="rd-section">Exercise</h3>`);
-            out.push(`<div class="rd-dialogue">`);
-            for (const l of ex.intro || []) out.push(line(l, "rd-intro"));
-            // The question sits right under the line with its blank, so the
-            // gap and the options are on screen together. It used to be pinned
-            // to the bottom of the screen, where it covered the very line it
-            // was asking about and made the text scroll underneath it.
-            const b = nextBlank();
-            for (const l of ex.lines) {
-                out.push(line(l));
-                if (b && l.segs.some(s => s && s.blank === b.n)) out.push(panel(ex));
-            }
-            if (!b) out.push(panel(ex));
-            out.push(`</div>`);
-        }
         body.innerHTML = out.join("");
-    }
-
-    function nextBlank() {
-        return text().exercise.blanks.find(b => !picked[b.n]);
-    }
-
-    // The question for the next empty blank, or the score once all are filled.
-    function panel(ex) {
-        const b = nextBlank();
-        if (!b) {
-            const right = ex.blanks.filter(x => picked[x.n].ok).length;
-            return `<div class="rd-panel done">` +
-                `<div class="round-score">${right} / ${ex.blanks.length}</div>` +
-                `<button class="primary" data-retry>Try again</button></div>`;
-        }
-        if (!options.length || options.n !== b.n) {
-            options = Store.shuffle([{ segs: b.answer, ok: true }, ...b.wrong.map(w => ({ segs: w }))]);
-            options.n = b.n;
-        }
-        return `<div class="rd-panel">` +
-            `<div class="question">What goes in ${CIRCLED[b.n - 1] || b.n}?</div>` +
-            `<div class="options options-jp">` + options.map((o, i) =>
-                `<button class="option" data-option="${i}">${html(o.segs)}</button>`).join("") +
-            `</div></div>`;
-    }
-
-    function answer(i) {
-        if (locked) return;
-        const b = nextBlank();
-        const o = options[i];
-        if (!b || !o) return;
-        locked = true;
-        const btns = [...el["read-body"].querySelectorAll("[data-option]")];
-        btns[i].classList.add(o.ok ? "correct" : "wrong");
-        if (!o.ok) btns[options.findIndex(x => x.ok)].classList.add("correct");
-        for (const btn of btns) btn.disabled = true;
-        Store.grade("reading", `${text().id}:${b.n}`, !!o.ok);
-        App.onAnswer(!!o.ok);
-        setTimeout(() => {
-            picked[b.n] = { ok: !!o.ok };
-            options = [];
-            locked = false;
-            render();
-            // Bring the next question into view only as far as needed.
-            el["read-body"].querySelector(".rd-panel")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        }, o.ok ? 500 : 1300);
     }
 
     function onShow() {
