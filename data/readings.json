@@ -308,5 +308,217 @@
                 "en": "If it rains: we won't go"
             }
         ]
+    },
+    {
+        "id": "moraimashita",
+        "title": "Moraimashita, agemashita — got and gave",
+        "heading": {
+            "segs": [
+                "もらいました・あげました"
+            ],
+            "romaji": "moraimashita, agemashita",
+            "en": "Got and gave"
+        },
+        "lines": [
+            {
+                "segs": [
+                    "わたしは ",
+                    [
+                        "去年",
+                        "きょねん"
+                    ],
+                    " ペルーから ",
+                    [
+                        "日本",
+                        "にほん"
+                    ],
+                    "へ ",
+                    [
+                        "来",
+                        "き"
+                    ],
+                    "ました。"
+                ],
+                "romaji": "watashi wa kyonen peruu kara nihon e kimashita.",
+                "en": "I came to Japan from Peru last year."
+            },
+            {
+                "segs": [
+                    "ワットさんに テレビを もらいました。"
+                ],
+                "romaji": "watto san ni terebi wo moraimashita.",
+                "en": "I got a TV from Mr. Watt."
+            },
+            {
+                "segs": [
+                    [
+                        "松本",
+                        "まつもと"
+                    ],
+                    "さんに ",
+                    [
+                        "机",
+                        "つくえ"
+                    ],
+                    "を もらいました。"
+                ],
+                "romaji": "matsumoto san ni tsukue wo moraimashita.",
+                "en": "I got a desk from Mr. Matsumoto."
+            },
+            {
+                "segs": [
+                    [
+                        "山田",
+                        "やまだ"
+                    ],
+                    "さんに コートを もらいました。"
+                ],
+                "romaji": "yamada san ni kooto wo moraimashita.",
+                "en": "I got a coat from Mr. Yamada."
+            },
+            {
+                "segs": [
+                    [
+                        "会社",
+                        "かいしゃ"
+                    ],
+                    "の ",
+                    [
+                        "人",
+                        "ひと"
+                    ],
+                    "に ",
+                    [
+                        "自転車",
+                        "じてんしゃ"
+                    ],
+                    "を ",
+                    [
+                        "借",
+                        "か"
+                    ],
+                    "りました。"
+                ],
+                "romaji": "kaisha no hito ni jitensha wo karimashita.",
+                "en": "I borrowed a bicycle from someone at work."
+            },
+            {
+                "segs": [
+                    "わたしは ",
+                    [
+                        "皆",
+                        "みな"
+                    ],
+                    "さんに ペルーの お",
+                    [
+                        "土産",
+                        "みやげ"
+                    ],
+                    "を あげました。"
+                ],
+                "romaji": "watashi wa minasan ni peruu no omiyage wo agemashita.",
+                "en": "I gave everyone souvenirs from Peru."
+            },
+            {
+                "segs": [
+                    "わたしは ",
+                    [
+                        "来週",
+                        "らいしゅう"
+                    ],
+                    " ",
+                    [
+                        "国",
+                        "くに"
+                    ],
+                    "へ ",
+                    [
+                        "帰",
+                        "かえ"
+                    ],
+                    "ります。"
+                ],
+                "romaji": "watashi wa raishuu kuni e kaerimasu.",
+                "en": "Next week I'm going back to my country."
+            },
+            {
+                "segs": [
+                    "きょう ",
+                    [
+                        "会社",
+                        "かいしゃ"
+                    ],
+                    "の ",
+                    [
+                        "人",
+                        "ひと"
+                    ],
+                    "に ",
+                    [
+                        "自転車",
+                        "じてんしゃ"
+                    ],
+                    "を ",
+                    [
+                        "返",
+                        "かえ"
+                    ],
+                    "しました。"
+                ],
+                "romaji": "kyou kaisha no hito ni jitensha wo kaeshimashita.",
+                "en": "Today I gave the bicycle back to the person from work."
+            },
+            {
+                "segs": [
+                    [
+                        "友達",
+                        "ともだち"
+                    ],
+                    "に テレビと ",
+                    [
+                        "机",
+                        "つくえ"
+                    ],
+                    "を あげました。"
+                ],
+                "romaji": "tomodachi ni terebi to tsukue wo agemashita.",
+                "en": "I gave the TV and the desk to a friend."
+            },
+            {
+                "segs": [
+                    "でも、コートを あげませんでした。"
+                ],
+                "romaji": "demo, kooto wo agemasen deshita.",
+                "en": "But I didn't give away the coat."
+            },
+            {
+                "segs": [
+                    "わたしの ",
+                    [
+                        "身長",
+                        "しんちょう"
+                    ],
+                    "は 165センチです。"
+                ],
+                "romaji": "watashi no shinchou wa 165 senchi desu.",
+                "en": "I'm 165 cm tall."
+            },
+            {
+                "segs": [
+                    [
+                        "友達",
+                        "ともだち"
+                    ],
+                    "の ",
+                    [
+                        "身長",
+                        "しんちょう"
+                    ],
+                    "は 2メートルです。"
+                ],
+                "romaji": "tomodachi no shinchou wa 2 meetoru desu.",
+                "en": "My friend is 2 metres tall."
+            }
+        ]
     }
 ]
