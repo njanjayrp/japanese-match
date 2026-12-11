@@ -457,16 +457,16 @@
         },
         "wrong": [
             {
-                "kana": "きんよび",
-                "why": "the you is long: kin-you-bi."
+                "kana": "もくようび",
+                "why": "that's Thursday — moku, wood. Friday is kin, gold."
             },
             {
-                "kana": "きにょうび",
-                "why": "the n stands on its own; it is not nyo."
+                "kana": "どようび",
+                "why": "that's Saturday — do, earth."
             },
             {
-                "kana": "こんようび",
-                "why": "kon- means 'this'. Friday is gold, kin."
+                "kana": "げつようび",
+                "why": "that's Monday — getsu, the moon."
             }
         ]
     },
@@ -492,8 +492,8 @@
                 "why": "man never stands alone — it is always ichiman."
             },
             {
-                "kana": "いちまんねんです",
-                "why": "nen is years. Yen is en."
+                "kana": "いちまんえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -994,8 +994,8 @@
         },
         "wrong": [
             {
-                "kana": "あしたえきえいきます",
-                "why": "the particle is said e but written he — this is the one place he is not read he."
+                "kana": "あしたえきをいきます",
+                "why": "wo marks what you act on; a place you go to takes e."
             },
             {
                 "kana": "あしたえきへいきました",
@@ -1138,9 +1138,9 @@
                 "kanji": "きれいの人"
             },
             {
-                "kana": "きれなひと",
-                "why": "the i is part of the word: kirei na.",
-                "kanji": "きれな人"
+                "kana": "きれいですひと",
+                "why": "desu closes a sentence; in front of a noun kirei takes na.",
+                "kanji": "きれいです人"
             }
         ],
         "kanjiNotes": [
@@ -2057,8 +2057,8 @@
         },
         "wrong": [
             {
-                "kana": "さらいじゅうだいがくへいきます",
-                "why": "sarai attaches to shuu unchanged — saraishuu, no voicing."
+                "kana": "さらいしゅうだいがくへいきました",
+                "why": "the week after next hasn't happened yet, so the verb stays ikimasu."
             },
             {
                 "kana": "さらいしゅうにだいがくへいきます",
@@ -2087,8 +2087,8 @@
                 "why": "year refuses kon-: this year is kotoshi."
             },
             {
-                "kana": "こんとしアメリカへいきます",
-                "why": "neither half works — kotoshi is its own word."
+                "kana": "きょねんアメリカへいきます",
+                "why": "kyonen is last year — this year is kotoshi."
             },
             {
                 "kana": "ことしにアメリカへいきます",
@@ -2215,16 +2215,16 @@
         },
         "wrong": [
             {
-                "kana": "ひようび",
-                "why": "the prefix takes its on-reading: kayoubi."
+                "kana": "すいようび",
+                "why": "that's Wednesday — sui, water. Tuesday is ka, fire."
             },
             {
-                "kana": "かよび",
-                "why": "the you is long: -youbi."
+                "kana": "げつようび",
+                "why": "that's Monday — getsu, the moon."
             },
             {
-                "kana": "かようにち",
-                "why": "the suffix is -youbi."
+                "kana": "もくようび",
+                "why": "that's Thursday — moku, wood."
             }
         ]
     },
@@ -2241,16 +2241,16 @@
         },
         "wrong": [
             {
-                "kana": "みずようび",
-                "why": "the prefix takes its on-reading: suiyoubi."
+                "kana": "かようび",
+                "why": "that's Tuesday — ka, fire. Wednesday is sui, water."
             },
             {
-                "kana": "すいよび",
-                "why": "the you is long: -youbi."
+                "kana": "もくようび",
+                "why": "that's Thursday — moku, wood."
             },
             {
-                "kana": "すいようにち",
-                "why": "the suffix is -youbi."
+                "kana": "きんようび",
+                "why": "that's Friday — kin, gold."
             }
         ]
     },
@@ -2267,16 +2267,16 @@
         },
         "wrong": [
             {
-                "kana": "きようび",
-                "why": "the prefix takes its on-reading: mokuyoubi."
+                "kana": "きんようび",
+                "why": "that's Friday — kin, gold. Thursday is moku, wood."
             },
             {
-                "kana": "もくよび",
-                "why": "the you is long: -youbi."
+                "kana": "すいようび",
+                "why": "that's Wednesday — sui, water."
             },
             {
-                "kana": "もくようにち",
-                "why": "the suffix is -youbi."
+                "kana": "どようび",
+                "why": "that's Saturday — do, earth."
             }
         ]
     },
@@ -2820,8 +2820,8 @@
         },
         "wrong": [
             {
-                "kana": "こんげつびょういんえいきます",
-                "why": "the particle is said e but written he."
+                "kana": "こんげつびょういんをいきます",
+                "why": "wo marks what you act on; a place you go to takes e."
             },
             {
                 "kana": "こんげつびょういんへいきました",
@@ -2960,8 +2960,8 @@
                 "why": "that is 20,000."
             },
             {
-                "kana": "にじゅうまんねんです",
-                "why": "nen is years."
+                "kana": "にじゅうまんえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -2986,8 +2986,8 @@
                 "why": "ten tens is not how a hundred is said."
             },
             {
-                "kana": "ひゃくねんです",
-                "why": "nen is years."
+                "kana": "ひゃくえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -3012,8 +3012,8 @@
                 "why": "ten hundreds is not how a thousand is said."
             },
             {
-                "kana": "せんねんです",
-                "why": "nen is years."
+                "kana": "せんえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -3146,8 +3146,8 @@
                 "why": "that is the past."
             },
             {
-                "kana": "ななせんねんです",
-                "why": "nen is years."
+                "kana": "ななせんえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -3172,8 +3172,8 @@
                 "why": "that is the past."
             },
             {
-                "kana": "きゅうひゃくねんです",
-                "why": "nen is years."
+                "kana": "きゅうひゃくえんます",
+                "why": "en desu, not en masu — it is a noun."
             }
         ]
     },
@@ -3228,9 +3228,9 @@
                 "kanji": "ゆうめいの人"
             },
             {
-                "kana": "ゆうめなひと",
-                "why": "the i belongs to the word itself.",
-                "kanji": "ゆうめな人"
+                "kana": "ゆうめいですひと",
+                "why": "desu closes a sentence; in front of a noun yuumei takes na.",
+                "kanji": "ゆうめいです人"
             }
         ],
         "kanjiNotes": [
@@ -6860,8 +6860,8 @@
                 "why": "hoshii is an i-adjective, not a verb: hoshii desu."
             },
             {
-                "kana": "おかねがほしです",
-                "why": "the i belongs to hoshii and stays: hoshii desu."
+                "kana": "おかねがほしかったです",
+                "why": "that's the past — I wanted money."
             }
         ],
         "adjNotes": [
